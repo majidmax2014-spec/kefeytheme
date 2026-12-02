@@ -1,18 +1,8 @@
-{%- comment -%}
-  File: sections/kefey-meet-mood-gummies.liquid
-  Article: "Meet KEFEY Mood Gummies: 8 Ingredients in One Little Star"
-  Hero + cover image + sticky table of contents (auto from H2s)
-  + article content (built into this file) + author box + disclaimer + related blog posts.
-  Uses the "kg-" prefix so it never clashes with kefey-star-journal ("ka-")
-  or kefey-mood-difference ("km-").
-{%- endcomment -%}
-
 {%- liquid
   assign kg_product = section.settings.product_link | default: '/products/mood-gummies'
 -%}
 
 {%- capture kg_article -%}
-{%- comment -%} CONFIRM #1: strawberry and cherry flavor, "berry-bright" color and the rotating character come from the brief only. {%- endcomment -%}
 <p>Some wellness routines feel like homework: a row of bottles, a handful of capsules, and a reminder you keep snoozing. KEFEY Mood Gummies were made for anyone who wants that part of the day to feel a little lighter. They're plant-based, star-shaped gummies with a sweet strawberry and cherry flavor, a berry-bright color, and a shape that makes it hard not to smile when you shake one out of the tube.</p>
 <p>KEFEY began with a simple belief: wellness can do good, feel good, and still be joyful. So the brand's very first product isn't another plain capsule. It's a little star you actually look forward to.</p>
 
@@ -31,14 +21,13 @@
 </div>
 
 <h2>What KEFEY Mood Gummies Are Designed to Support</h2>
-<p>KEFEY Mood Gummies are formulated to support your mood, energy, and daily balance.* The botanicals in the blend have traditionally been used to support relaxation and emotional ease, and the formula is designed to support emotional wellbeing and inner balance as you move through your day.* It also supports steady, balanced energy without any caffeine, along with clarity and everyday concentration.* And when the day winds down, it supports a calm, relaxed state that helps prepare the mind for rest.*</p>
+<p>KEFEY Mood Gummies are formulated to support your mood, energy, and daily balance. The botanicals in the blend have traditionally been used to support relaxation and emotional ease, and the formula is designed to support emotional wellbeing and inner balance as you move through your day. It also supports steady, balanced energy without any caffeine, along with clarity and everyday concentration. And when the day winds down, it supports a calm, relaxed state that helps prepare the mind for rest.</p>
 <p>Fitting them into your routine is the easy part. Have two stars with your morning coffee or smoothie and two more later in the day. Chew slowly and enjoy the flavor. KEFEY's own philosophy sums it up nicely:</p>
 <blockquote class="kg-quote"><p>No rush, no rules, just consistency.</p></blockquote>
 <p>These gummies aren't about quick fixes. They're about a small, steady habit that feels good to keep, and everyone's experience is a little different.</p>
 
 <h2>The 8-in-1 Plant-Based Formula</h2>
 <p>Here's where the "8 ingredients in one little star" idea comes in. Every KEFEY Mood Gummy brings together seven concentrated botanical extracts plus zinc, all in a single chewable star:</p>
-{%- comment -%} CONFIRM #2: no mg amounts or ratios on the product page. Add them here only if the label supports them. {%- endcomment -%}
 <ul>
   <li><strong>Ashwagandha root extract:</strong> a well-known adaptogen with deep roots in Ayurvedic tradition.</li>
   <li><strong>Korean red ginseng extract:</strong> a prized root in traditional Korean wellness practices.</li>
@@ -117,7 +106,7 @@
 -%}
 
 <style>
-  #KG-{{ section.id }} {
+  .kg-s-{{ section.id }} {
     --kg-accent: {{ section.settings.accent_color }};
     --kg-hero-bg: {{ section.settings.hero_bg }};
     --kg-hero-text: {{ section.settings.hero_text }};
@@ -128,9 +117,8 @@
   }
 </style>
 
-<div id="KG-{{ section.id }}" class="kg">
+<div class="kg kg-s-{{ section.id }}">
 
-  {%- comment -%} ---------- HERO ---------- {%- endcomment -%}
   <header class="kg-hero{% if section.settings.cover_image != blank %} kg-hero--has-cover{% endif %}">
     <svg class="kg-hero__star kg-hero__star--l" viewBox="0 0 100 95" aria-hidden="true"><path d="M50 0 L61.8 35.3 L99 36.3 L69.1 58.7 L79.4 94.4 L50 73.1 L20.6 94.4 L30.9 58.7 L1 36.3 L38.2 35.3 Z"/></svg>
     <svg class="kg-hero__star kg-hero__star--r" viewBox="0 0 100 95" aria-hidden="true"><path d="M50 0 L61.8 35.3 L99 36.3 L69.1 58.7 L79.4 94.4 L50 73.1 L20.6 94.4 L30.9 58.7 L1 36.3 L38.2 35.3 Z"/></svg>
@@ -168,7 +156,6 @@
     </div>
   </header>
 
-  {%- comment -%} ---------- COVER IMAGE ---------- {%- endcomment -%}
   {%- if section.settings.cover_image != blank -%}
     {%- assign cover = section.settings.cover_image -%}
     <figure class="kg-cover">
@@ -187,7 +174,6 @@
     </figure>
   {%- endif -%}
 
-  {%- comment -%} ---------- BODY: sticky TOC + content ---------- {%- endcomment -%}
   <div class="kg-layout">
 
     <aside class="kg-toc" data-toc-wrap>
@@ -230,7 +216,6 @@
     </div>
   </div>
 
-  {%- comment -%} ---------- RELATED BLOG POSTS ---------- {%- endcomment -%}
   {%- if section.settings.show_related -%}
     {%- assign related_count = 0 -%}
     {%- capture related_cards -%}
@@ -283,7 +268,6 @@
   {%- endif -%}
 </div>
 
-{%- comment -%} ---------- FAQ structured data (SEO) ---------- {%- endcomment -%}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -344,12 +328,10 @@
           return { h, link };
         });
 
-        /* Desktop: always open. Mobile: collapsible */
         const sync = () => { this.details.open = this.mq.matches; };
         sync();
         this.mq.addEventListener('change', sync);
 
-        /* Highlight the section being read */
         const setActive = (id) => {
           this.links.forEach(({ h, link }) => link.classList.toggle('is-active', h.id === id));
         };
@@ -366,7 +348,6 @@
 {% stylesheet %}
   .kg { color: var(--kg-text); }
 
-  /* ================= HERO ================= */
   .kg-hero {
     position: relative;
     overflow: hidden;
@@ -436,7 +417,6 @@
     font-weight: 700;
   }
 
-  /* ================= COVER ================= */
   .kg-cover {
     position: relative;
     z-index: 1;
@@ -461,7 +441,6 @@
     opacity: 0.8;
   }
 
-  /* ================= LAYOUT ================= */
   .kg-layout {
     display: grid;
     grid-template-columns: 1fr;
@@ -479,7 +458,6 @@
   }
   .kg-main { min-width: 0; max-width: 720px; }
 
-  /* ================= STICKY TOC ================= */
   .kg-toc { min-width: 0; }
   @media (min-width: 990px) {
     .kg-toc kg-toc {
@@ -545,7 +523,6 @@
     font-weight: 700;
   }
 
-  /* ================= ARTICLE CONTENT ================= */
   .kg-content { font-size: 16px; line-height: 1.75; color: var(--kg-text); }
   .kg-content > *:first-child { margin-top: 0; }
   .kg-content p { margin: 0 0 18px; }
@@ -576,7 +553,6 @@
   .kg-content figure img { width: 100%; display: block; object-fit: cover; }
   .kg-content figcaption { margin-top: 8px; font-size: 12px; opacity: 0.75; }
 
-  /* Placeholder values still to be filled in (yellow highlight) */
   .kg-tbd {
     padding: 1px 5px;
     background: #FFF3B0;
@@ -593,7 +569,6 @@
     text-transform: uppercase;
   }
 
-  /* Highlight box (teal) */
   .kg-inshort {
     margin: 0 0 28px;
     padding: 22px 24px;
@@ -611,7 +586,6 @@
   .kg-inshort li { margin: 0; font-weight: 700; color: var(--kg-heading); }
   .kg-inshort li::marker { color: #2A9D97; }
 
-  /* Note (yellow) */
   .kg-note {
     margin: 28px 0;
     padding: 18px 22px;
@@ -623,7 +597,6 @@
   .kg-note .kg-label { color: #B88A00; }
   .kg-note p:last-child { margin-bottom: 0; }
 
-  /* Pull quote */
   .kg-quote {
     margin: 32px 0;
     padding: 4px 0 4px 20px;
@@ -635,7 +608,6 @@
   }
   .kg-quote p { margin: 0; }
 
-  /* Takeaways */
   .kg-takeaways {
     margin: 28px 0;
     padding: 22px 26px;
@@ -647,7 +619,6 @@
   .kg-takeaways ul { margin: 0; }
   .kg-takeaways li { margin-bottom: 6px; }
 
-  /* Tables */
   .kg-content table {
     width: 100%;
     margin: 24px 0 28px;
@@ -675,7 +646,6 @@
     .kg-content td, .kg-content th { white-space: normal; min-width: 150px; }
   }
 
-  /* CTA box */
   .kg-cta {
     margin: 20px 0 28px;
     padding: 28px 28px 30px;
@@ -700,7 +670,6 @@
   }
   .kg-content .kg-btn:hover { opacity: 0.9; }
 
-  /* FAQ accordion */
   .kg-content details.kg-faq {
     margin: 0;
     border-bottom: 1px solid rgba(0, 0, 0, 0.1);
@@ -743,7 +712,6 @@
   .kg-content details.kg-faq[open] summary { padding-left: 16px; padding-right: 16px; }
   .kg-content details.kg-faq > *:not(summary) { margin: 0; padding: 0 16px 18px; font-size: 14.5px; }
 
-  /* Author box */
   .kg-author {
     display: flex;
     align-items: center;
@@ -772,7 +740,6 @@
   }
   .kg-disclaimer p { margin: 0; }
 
-  /* ================= RELATED ================= */
   .kg-rel { background: var(--kg-soft); padding: 56px 0 64px; }
   .kg-rel__inner { padding: 0 5%; max-width: 1100px; margin: 0 auto; }
   .kg-rel__head {
@@ -845,7 +812,7 @@
     { "type": "url", "id": "crumb_link", "label": "Breadcrumb middle link" },
     { "type": "text", "id": "tag_label", "label": "Tag pill", "default": "Meet KEFEY" },
     { "type": "text", "id": "hero_title", "label": "Title", "default": "Meet KEFEY Mood Gummies: 8 Ingredients in One Little Star", "info": "Leave empty to use the page title" },
-    { "type": "richtext", "id": "hero_text_intro", "label": "Short description", "default": "<p>Sugar-free, vegan, star-shaped gummies with seven botanical extracts and zinc, made to support mood, energy, and daily balance.*</p>" },
+    { "type": "richtext", "id": "hero_text_intro", "label": "Short description", "default": "<p>Sugar-free, vegan, star-shaped gummies with seven botanical extracts and zinc, made to support mood, energy, and daily balance.</p>" },
     { "type": "checkbox", "id": "show_date", "label": "Show published date", "default": true },
 
     { "type": "header", "content": "Cover image" },
@@ -867,7 +834,7 @@
     { "type": "richtext", "id": "author_bio", "label": "Author bio", "default": "<p>We write about what goes into our formula and why, in plain language, without the marketing gloss.</p>" },
 
     { "type": "header", "content": "Disclaimer" },
-    { "type": "richtext", "id": "disclaimer", "label": "Disclaimer", "default": "<p>* These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Please consult your health care provider if you are taking any medications or have any medical conditions. Individual results may vary.</p>" },
+    { "type": "richtext", "id": "disclaimer", "label": "Disclaimer", "default": "<p>These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure, or prevent any disease. Please consult your health care provider if you are taking any medications or have any medical conditions. Individual results may vary.</p>" },
 
     { "type": "header", "content": "Related blog posts" },
     { "type": "checkbox", "id": "show_related", "label": "Show related posts", "default": true },
