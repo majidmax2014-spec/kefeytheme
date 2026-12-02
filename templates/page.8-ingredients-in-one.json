@@ -49,7 +49,7 @@
         "crumb_link": "",
         "tag_label": "Meet KEFEY",
         "hero_title": "Meet KEFEY Mood Gummies: 8 Ingredients in One Little Star",
-        "hero_text_intro": "<p>Sugar-free, vegan, star-shaped gummies with seven botanical extracts and zinc, made to support mood, energy, and daily balance.*</p>",
+        "hero_text_intro": "<p>Sugar-free, vegan, star-shaped gummies with seven botanical extracts and zinc, made to support mood, energy, and daily balance.</p>",
         "show_date": true,
         "cover_caption": "",
         "product_link": "",
@@ -65,12 +65,12 @@
         "related_tag": "",
         "related_heading": "More from the KEFEY Journal",
         "related_link_label": "See all →",
-        "hero_bg": "#E8533A",
-        "hero_text": "#FFFFFF",
-        "accent_color": "#E8533A",
-        "heading_color": "#1F1F1F",
-        "text_color": "#4A4A4A",
-        "related_bg": "#F6F4F1"
+        "hero_bg": "#e8533a",
+        "hero_text": "#ffffff",
+        "accent_color": "#e8533a",
+        "heading_color": "#1f1f1f",
+        "text_color": "#4a4a4a",
+        "related_bg": "#f6f4f1"
       }
     }
   },
