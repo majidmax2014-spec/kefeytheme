@@ -121,7 +121,9 @@
                 class="hero-slider__campaign-link"
                 href="{{ slide_href }}"
                 aria-label="{{ slide_aria | escape }}"
-              ></a>
+              >
+                <span class="visually-hidden">{{ slide_aria }}</span>
+              </a>
             {%- endif -%}
           {%- endif -%}
           {%- unless campaign_banner -%}
