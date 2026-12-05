@@ -69,12 +69,12 @@
 }
 @media screen and (max-width: 749px) {
   .hero-slider--campaign .hero-slider__viewport {
-    /* Slightly taller crop window on mobile while keeping left promo readable */
-    aspect-ratio: 1920 / 900;
+    /* Mobile Christmas banner is 1000x1500 */
+    aspect-ratio: 1000 / 1500;
   }
   .hero-slider--campaign .hero-slider__img--campaign {
-    object-fit: cover;
-    object-position: left center;
+    object-fit: contain;
+    object-position: center center;
   }
 }
 .hero-slider__overlay {

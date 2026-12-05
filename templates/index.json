@@ -33,8 +33,9 @@
       "settings": {
         "campaign_banner_enabled": true,
         "campaign_banner_asset": "kefey-home-christmas-banner.jpg",
+        "campaign_banner_asset_mobile": "kefey-home-christmas-banner-mobile.png",
         "height_desktop": 700,
-        "height_mobile": 400,
+        "height_mobile": 560,
         "overlay_opacity": 0,
         "autoplay": true,
         "autoplay_speed": 5000,

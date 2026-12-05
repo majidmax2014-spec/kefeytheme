@@ -34,6 +34,7 @@
     assign campaign_banner = true
   endif
   assign campaign_asset = section.settings.campaign_banner_asset | default: 'kefey-home-christmas-banner.jpg' | strip
+  assign campaign_asset_mobile = section.settings.campaign_banner_asset_mobile | default: 'kefey-home-christmas-banner-mobile.png' | strip
   assign campaign_overlay = section.settings.overlay_opacity
   if campaign_banner
     assign campaign_overlay = 0
@@ -55,17 +56,26 @@
         {%- assign desktop = block.settings.desktop_bg_image -%}
         {%- assign mobile = block.settings.mobile_bg_image -%}
         {%- assign campaign_img_url = campaign_asset | asset_url -%}
+        {%- assign campaign_img_mobile_url = campaign_asset_mobile | asset_url -%}
         <li class="hero-slider__slide" {{ block.shopify_attributes }}>
           <div class="hero-slider__media">
             {%- if campaign_banner and campaign_asset != blank -%}
-              <img
-                class="hero-slider__img hero-slider__img--campaign"
-                src="{{ campaign_img_url }}"
-                width="1920"
-                height="700"
-                alt="{{ block.settings.heading | default: 'Turn On the Christmas Joy' | escape }}"
-                {% if forloop.first == false %}loading="lazy"{% endif %}
-              >
+              <picture>
+                {%- if campaign_asset_mobile != blank -%}
+                  <source
+                    media="(max-width: 749px)"
+                    srcset="{{ campaign_img_mobile_url }}"
+                  >
+                {%- endif -%}
+                <img
+                  class="hero-slider__img hero-slider__img--campaign"
+                  src="{{ campaign_img_url }}"
+                  width="1920"
+                  height="700"
+                  alt="{{ block.settings.heading | default: 'Turn On the Christmas Joy' | escape }}"
+                  {% if forloop.first == false %}loading="lazy"{% endif %}
+                >
+              </picture>
             {%- else -%}
               <picture>
                 {%- if mobile != blank -%}
@@ -156,9 +166,16 @@
     {
       "type": "text",
       "id": "campaign_banner_asset",
-      "label": "Campaign banner asset filename",
+      "label": "Campaign banner asset (desktop)",
       "default": "kefey-home-christmas-banner.jpg",
       "info": "File must exist in theme assets/."
+    },
+    {
+      "type": "text",
+      "id": "campaign_banner_asset_mobile",
+      "label": "Campaign banner asset (mobile)",
+      "default": "kefey-home-christmas-banner-mobile.png",
+      "info": "Shown below 750px. File must exist in theme assets/."
     },
     {
       "type": "range",
