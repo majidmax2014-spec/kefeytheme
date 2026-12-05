@@ -21,7 +21,7 @@
             "subheading": "",
             "body_text": "",
             "button_label": "",
-            "button_link": "shopify://products/mood-gummies",
+            "button_link": "/products/mood-gummies",
             "text_alignment": "left"
           }
         }
@@ -34,6 +34,7 @@
         "campaign_banner_enabled": true,
         "campaign_banner_asset": "kefey-home-christmas-banner.jpg",
         "campaign_banner_asset_mobile": "kefey-home-christmas-banner-mobile.png",
+        "campaign_banner_link": "/products/mood-gummies",
         "height_desktop": 700,
         "height_mobile": 560,
         "overlay_opacity": 0,

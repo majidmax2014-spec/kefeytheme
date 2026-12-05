@@ -105,12 +105,24 @@
             {%- endif -%}
             <div class="hero-slider__overlay" aria-hidden="true"></div>
           </div>
-          {%- if campaign_banner and block.settings.button_link != blank -%}
-            <a
-              class="hero-slider__campaign-link"
-              href="{{ block.settings.button_link }}"
-              aria-label="{{ block.settings.button_label | default: 'Shop now' | escape }}"
-            ></a>
+          {%- liquid
+            assign slide_href = block.settings.button_link
+            if slide_href == blank and campaign_banner
+              assign slide_href = section.settings.campaign_banner_link
+            endif
+            if slide_href == blank and campaign_banner
+              assign slide_href = '/products/mood-gummies'
+            endif
+            assign slide_aria = block.settings.button_label | default: 'Shop now'
+          -%}
+          {%- if slide_href != blank -%}
+            {%- if campaign_banner or block.settings.button_label == blank -%}
+              <a
+                class="hero-slider__campaign-link"
+                href="{{ slide_href }}"
+                aria-label="{{ slide_aria | escape }}"
+              ></a>
+            {%- endif -%}
           {%- endif -%}
           {%- unless campaign_banner -%}
             <div class="hero-slider__content hero-slider__content--{{ block.settings.text_alignment | default: 'left' }}" style="--content-max-width: {{ section.settings.content_max_width | default: 900 }}px; --content-position: {{ section.settings.content_position | default: 'left' }};">
@@ -176,6 +188,12 @@
       "label": "Campaign banner asset (mobile)",
       "default": "kefey-home-christmas-banner-mobile.png",
       "info": "Shown below 750px. File must exist in theme assets/."
+    },
+    {
+      "type": "url",
+      "id": "campaign_banner_link",
+      "label": "Campaign banner click URL",
+      "info": "Used when slide button link is empty. Whole banner stays clickable even with no button text."
     },
     {
       "type": "range",

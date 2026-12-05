@@ -57,11 +57,17 @@
 .hero-slider__campaign-link {
   position: absolute;
   inset: 0;
-  z-index: 3;
+  z-index: 5;
   display: block;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
 }
+.hero-slider--campaign .hero-slider__media,
 .hero-slider--campaign .hero-slider__overlay {
   pointer-events: none;
+}
+.hero-slider--campaign .hero-slider__overlay {
   opacity: 0;
 }
 .hero-slider--campaign .hero-slider__dots {
