@@ -15,12 +15,12 @@
         "slide_f63LM7": {
           "type": "slide",
           "settings": {
-            "desktop_bg_image": "shopify://shop_images/Home-desktop.png",
-            "mobile_bg_image": "shopify://shop_images/Home-mobile_b699b117-8ddf-446e-b41e-90a0c7c349c1.png",
-            "heading": "Turn On The Joy",
-            "subheading": "Star-Shaped Mood Gummies",
-            "body_text": "<p>A Daily Ritual • Plant-Based • Sugar-Free • Planet-Kind</p>",
-            "button_label": "SHOP NOW",
+            "desktop_bg_image": "shopify://shop_images/home-banner.jpg",
+            "mobile_bg_image": "shopify://shop_images/Mobile-Banners.png",
+            "heading": "",
+            "subheading": "",
+            "body_text": "",
+            "button_label": "",
             "button_link": "shopify://products/mood-gummies",
             "text_alignment": "left"
           }
