@@ -28,10 +28,21 @@
     assign hs_btn_ff = 'var(--font-body-family)'
   endif
 -%}
+{%- liquid
+  assign campaign_banner = false
+  if section.settings.campaign_banner_enabled
+    assign campaign_banner = true
+  endif
+  assign campaign_asset = section.settings.campaign_banner_asset | default: 'kefey-home-christmas-banner.jpg' | strip
+  assign campaign_overlay = section.settings.overlay_opacity
+  if campaign_banner
+    assign campaign_overlay = 0
+  endif
+-%}
 <section
   id="HeroSlider-{{ section.id }}"
-  class="hero-slider"
-  style="--hero-height-desktop: {{ section.settings.height_desktop | default: 600 }}px; --hero-height-mobile: {{ section.settings.height_mobile | default: 480 }}px; --hero-overlay-opacity: {{ section.settings.overlay_opacity | at_most: 60 | divided_by: 100.0 }}; --hero-heading-size: {{ section.settings.hero_heading_size | default: 72 }}px; --hero-subheading-size: {{ section.settings.hero_subheading_size | default: 18 }}px; --hero-body-text-size: {{ section.settings.hero_body_text_size | default: 16 }}px; --hero-subheading-size-mobile: {{ section.settings.hero_subheading_size_mobile | default: section.settings.hero_subheading_size | default: 18 }}px; --hero-body-text-size-mobile: {{ section.settings.hero_body_text_size_mobile | default: section.settings.hero_body_text_size | default: 16 }}px; --hero-btn-text-size: {{ section.settings.hero_button_text_size | default: 14 }}px; --hero-btn-py: {{ section.settings.hero_button_padding_y | default: 12 }}px; --hero-btn-px: {{ section.settings.hero_button_padding_x | default: 28 }}px; --hero-content-xmargin: {{ section.settings.hero_content_side_margin | default: 0 }}px; --hero-btn-bw: {{ section.settings.hero_btn_border_width | default: 1 }}px; --hero-btn-bs: {{ section.settings.hero_btn_border_style | default: 'solid' }}; --hero-btn-bc: {{ section.settings.hero_btn_border_color | default: '#FFFFFF' }}; --hero-btn-radius: {{ section.settings.hero_btn_radius | default: 0 }}px; --hero-btn-bg: {{ section.settings.hero_btn_bg | default: '#FFFFFF' }}; --hero-btn-tc: {{ section.settings.hero_btn_text_color | default: '#111111' }}; --hero-dot-active: {{ section.settings.dot_active_color | default: '#2eb0ae' }}; --hero-dot-inactive: {{ section.settings.dot_inactive_color | default: '#d1d5db' }}; --hs-heading-ff: {{ hs_heading_ff }}; --hs-heading-fw: {{ section.settings.hero_heading_font_weight | default: '800' }}; --hs-subheading-ff: {{ hs_subheading_ff }}; --hs-subheading-fw: {{ section.settings.hero_subheading_font_weight | default: '600' }}; --hs-body-ff: {{ hs_body_ff }}; --hs-body-fw: {{ section.settings.hero_body_text_font_weight | default: '600' }}; --hs-btn-ff: {{ hs_btn_ff }}; --hs-btn-fw: {{ section.settings.hero_button_font_weight | default: '700' }};"
+  class="hero-slider{% if campaign_banner %} hero-slider--campaign{% endif %}"
+  style="--hero-height-desktop: {{ section.settings.height_desktop | default: 600 }}px; --hero-height-mobile: {{ section.settings.height_mobile | default: 480 }}px; --hero-overlay-opacity: {{ campaign_overlay | at_most: 60 | divided_by: 100.0 }}; --hero-heading-size: {{ section.settings.hero_heading_size | default: 72 }}px; --hero-subheading-size: {{ section.settings.hero_subheading_size | default: 18 }}px; --hero-body-text-size: {{ section.settings.hero_body_text_size | default: 16 }}px; --hero-subheading-size-mobile: {{ section.settings.hero_subheading_size_mobile | default: section.settings.hero_subheading_size | default: 18 }}px; --hero-body-text-size-mobile: {{ section.settings.hero_body_text_size_mobile | default: section.settings.hero_body_text_size | default: 16 }}px; --hero-btn-text-size: {{ section.settings.hero_button_text_size | default: 14 }}px; --hero-btn-py: {{ section.settings.hero_button_padding_y | default: 12 }}px; --hero-btn-px: {{ section.settings.hero_button_padding_x | default: 28 }}px; --hero-content-xmargin: {{ section.settings.hero_content_side_margin | default: 0 }}px; --hero-btn-bw: {{ section.settings.hero_btn_border_width | default: 1 }}px; --hero-btn-bs: {{ section.settings.hero_btn_border_style | default: 'solid' }}; --hero-btn-bc: {{ section.settings.hero_btn_border_color | default: '#FFFFFF' }}; --hero-btn-radius: {{ section.settings.hero_btn_radius | default: 0 }}px; --hero-btn-bg: {{ section.settings.hero_btn_bg | default: '#FFFFFF' }}; --hero-btn-tc: {{ section.settings.hero_btn_text_color | default: '#111111' }}; --hero-dot-active: {{ section.settings.dot_active_color | default: '#2eb0ae' }}; --hero-dot-inactive: {{ section.settings.dot_inactive_color | default: '#d1d5db' }}; --hs-heading-ff: {{ hs_heading_ff }}; --hs-heading-fw: {{ section.settings.hero_heading_font_weight | default: '800' }}; --hs-subheading-ff: {{ hs_subheading_ff }}; --hs-subheading-fw: {{ section.settings.hero_subheading_font_weight | default: '600' }}; --hs-body-ff: {{ hs_body_ff }}; --hs-body-fw: {{ section.settings.hero_body_text_font_weight | default: '600' }}; --hs-btn-ff: {{ hs_btn_ff }}; --hs-btn-fw: {{ section.settings.hero_button_font_weight | default: '700' }};"
   data-btn-border="{{ section.settings.hero_btn_show_border }}"
   data-autoplay="{{ section.settings.autoplay }}"
   data-speed="{{ section.settings.autoplay_speed | default: 5000 }}"
@@ -43,49 +54,70 @@
       {%- for block in section.blocks -%}
         {%- assign desktop = block.settings.desktop_bg_image -%}
         {%- assign mobile = block.settings.mobile_bg_image -%}
+        {%- assign campaign_img_url = campaign_asset | asset_url -%}
         <li class="hero-slider__slide" {{ block.shopify_attributes }}>
           <div class="hero-slider__media">
-            <picture>
-              {%- if mobile != blank -%}
-                <source media="(max-width: 749px)"
-                        srcset="
-                          {{ mobile | image_url: width: 800 }} 800w,
-                          {{ mobile | image_url: width: 1200 }} 1200w,
-                          {{ mobile | image_url: width: 1600 }} 1600w
-                        ">
-              {%- endif -%}
+            {%- if campaign_banner and campaign_asset != blank -%}
               <img
-                class="hero-slider__img"
-                srcset="
-                  {{ desktop | image_url: width: 800 }} 800w,
-                  {{ desktop | image_url: width: 1200 }} 1200w,
-                  {{ desktop | image_url: width: 1800 }} 1800w,
-                  {{ desktop | image_url: width: 2400 }} 2400w
-                "
-                sizes="100vw"
-                src="{{ desktop | image_url: width: 1800 }}"
-                width="{{ desktop.width }}"
-                height="{{ desktop.height }}"
-                alt="{{ desktop.alt | escape }}"
+                class="hero-slider__img hero-slider__img--campaign"
+                src="{{ campaign_img_url }}"
+                width="1920"
+                height="700"
+                alt="{{ block.settings.heading | default: 'Turn On the Christmas Joy' | escape }}"
                 {% if forloop.first == false %}loading="lazy"{% endif %}
               >
-            </picture>
+            {%- else -%}
+              <picture>
+                {%- if mobile != blank -%}
+                  <source media="(max-width: 749px)"
+                          srcset="
+                            {{ mobile | image_url: width: 800 }} 800w,
+                            {{ mobile | image_url: width: 1200 }} 1200w,
+                            {{ mobile | image_url: width: 1600 }} 1600w
+                          ">
+                {%- endif -%}
+                <img
+                  class="hero-slider__img"
+                  srcset="
+                    {{ desktop | image_url: width: 800 }} 800w,
+                    {{ desktop | image_url: width: 1200 }} 1200w,
+                    {{ desktop | image_url: width: 1800 }} 1800w,
+                    {{ desktop | image_url: width: 2400 }} 2400w
+                  "
+                  sizes="100vw"
+                  src="{{ desktop | image_url: width: 1800 }}"
+                  width="{{ desktop.width }}"
+                  height="{{ desktop.height }}"
+                  alt="{{ desktop.alt | escape }}"
+                  {% if forloop.first == false %}loading="lazy"{% endif %}
+                >
+              </picture>
+            {%- endif -%}
             <div class="hero-slider__overlay" aria-hidden="true"></div>
           </div>
-          <div class="hero-slider__content hero-slider__content--{{ block.settings.text_alignment | default: 'left' }}" style="--content-max-width: {{ section.settings.content_max_width | default: 900 }}px; --content-position: {{ section.settings.content_position | default: 'left' }};">
-            {%- if block.settings.heading != blank -%}
-              <h2 class="hero-slider__heading">{{ block.settings.heading }}</h2>
-            {%- endif -%}
-            {%- if block.settings.subheading != blank -%}
-              <p class="hero-slider__subheading">{{ block.settings.subheading }}</p>
-            {%- endif -%}
-            {%- if block.settings.body_text != blank -%}
-              <div class="hero-slider__text rte">{{ block.settings.body_text }}</div>
-            {%- endif -%}
-            {%- if block.settings.button_label != blank and block.settings.button_link != blank -%}
-              <a class="button hero-slider__button" href="{{ block.settings.button_link }}" aria-label="{{ block.settings.button_label | escape }}">{{ block.settings.button_label }}</a>
-            {%- endif -%}
-          </div>
+          {%- if campaign_banner and block.settings.button_link != blank -%}
+            <a
+              class="hero-slider__campaign-link"
+              href="{{ block.settings.button_link }}"
+              aria-label="{{ block.settings.button_label | default: 'Shop now' | escape }}"
+            ></a>
+          {%- endif -%}
+          {%- unless campaign_banner -%}
+            <div class="hero-slider__content hero-slider__content--{{ block.settings.text_alignment | default: 'left' }}" style="--content-max-width: {{ section.settings.content_max_width | default: 900 }}px; --content-position: {{ section.settings.content_position | default: 'left' }};">
+              {%- if block.settings.heading != blank -%}
+                <h2 class="hero-slider__heading">{{ block.settings.heading }}</h2>
+              {%- endif -%}
+              {%- if block.settings.subheading != blank -%}
+                <p class="hero-slider__subheading">{{ block.settings.subheading }}</p>
+              {%- endif -%}
+              {%- if block.settings.body_text != blank -%}
+                <div class="hero-slider__text rte">{{ block.settings.body_text }}</div>
+              {%- endif -%}
+              {%- if block.settings.button_label != blank and block.settings.button_link != blank -%}
+                <a class="button hero-slider__button" href="{{ block.settings.button_link }}" aria-label="{{ block.settings.button_label | escape }}">{{ block.settings.button_label }}</a>
+              {%- endif -%}
+            </div>
+          {%- endunless -%}
         </li>
       {%- endfor -%}
     </ul>
@@ -110,6 +142,24 @@
   "tag": "section",
   "class": "section",
   "settings": [
+    {
+      "type": "header",
+      "content": "Seasonal campaign banner"
+    },
+    {
+      "type": "checkbox",
+      "id": "campaign_banner_enabled",
+      "label": "Use Christmas / campaign banner",
+      "default": false,
+      "info": "When on, shows the campaign asset image and hides slide text (text is already in the artwork). Turn OFF after Christmas to restore the normal hero."
+    },
+    {
+      "type": "text",
+      "id": "campaign_banner_asset",
+      "label": "Campaign banner asset filename",
+      "default": "kefey-home-christmas-banner.jpg",
+      "info": "File must exist in theme assets/."
+    },
     {
       "type": "range",
       "id": "height_desktop",
