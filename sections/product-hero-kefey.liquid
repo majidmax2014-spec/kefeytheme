@@ -34,10 +34,21 @@
   if cta_href == blank
     assign cta_href = '#kefey-purchase'
   endif
+
+  assign campaign_banner = false
+  if section.settings.campaign_banner_enabled
+    assign campaign_banner = true
+  endif
+  assign campaign_asset_desktop = section.settings.campaign_banner_asset_desktop | default: 'kefey-product-christmas-banner-desktop.png' | strip
+  assign campaign_asset_mobile = section.settings.campaign_banner_asset_mobile | default: 'kefey-product-christmas-banner-mobile.png' | strip
+  assign campaign_href = section.settings.campaign_banner_link
+  if campaign_href == blank
+    assign campaign_href = cta_href
+  endif
 -%}
 
 <section
-  class="kefey-hero{% if section.settings.dot_enabled %} kefey-hero--dots{% endif %}{% if section.settings.mobile_text_alignment == 'center' %} kefey-hero--m-text-center{% endif %}"
+  class="kefey-hero{% if section.settings.dot_enabled %} kefey-hero--dots{% endif %}{% if section.settings.mobile_text_alignment == 'center' %} kefey-hero--m-text-center{% endif %}{% if campaign_banner %} kefey-hero--campaign{% endif %}"
   style="
     --kh-pt: {{ section.settings.padding_top }}px;
     --kh-pb: {{ section.settings.padding_bottom }}px;
@@ -96,7 +107,22 @@
   "
 >
   <div class="kefey-hero__bg" aria-hidden="true">
-    {%- if section.settings.background_image != blank and section.settings.background_image_mobile != blank -%}
+    {%- if campaign_banner and campaign_asset_desktop != blank -%}
+      <picture>
+        {%- if campaign_asset_mobile != blank -%}
+          <source media="(max-width: 989px)" srcset="{{ campaign_asset_mobile | asset_url }}">
+        {%- endif -%}
+        <img
+          class="kefey-hero__bg-image kefey-hero__bg-image--campaign"
+          src="{{ campaign_asset_desktop | asset_url }}"
+          width="1920"
+          height="700"
+          alt=""
+          loading="eager"
+          fetchpriority="high"
+        >
+      </picture>
+    {%- elsif section.settings.background_image != blank and section.settings.background_image_mobile != blank -%}
       {{
         section.settings.background_image
         | image_url: width: 3000
@@ -148,109 +174,122 @@
 
   <div class="kefey-hero__overlay" aria-hidden="true"></div>
 
-  <div class="kefey-hero__container">
-    <div class="kefey-hero__grid">
-      <div class="kefey-hero__content">
-        {%- if section.settings.logo_image != blank -%}
-          {{
-            section.settings.logo_image
-            | image_url: width: 500
-            | image_tag:
-              class: 'kefey-hero__logo',
-              widths: '180, 240, 320, 500',
-              sizes: '(min-width: 990px) 320px, 220px',
-              loading: 'lazy',
-              alt: shop.name
-          }}
-        {%- endif -%}
+  {%- if campaign_banner -%}
+    <a
+      class="kefey-hero__campaign-link"
+      href="{{ campaign_href }}"
+      {% if campaign_href contains '#' %}
+        data-kefey-scroll-cta
+      {% endif %}
+      aria-label="Shop now"
+    >
+      <span class="visually-hidden">Shop now</span>
+    </a>
+  {%- else -%}
+    <div class="kefey-hero__container">
+      <div class="kefey-hero__grid">
+        <div class="kefey-hero__content">
+          {%- if section.settings.logo_image != blank -%}
+            {{
+              section.settings.logo_image
+              | image_url: width: 500
+              | image_tag:
+                class: 'kefey-hero__logo',
+                widths: '180, 240, 320, 500',
+                sizes: '(min-width: 990px) 320px, 220px',
+                loading: 'lazy',
+                alt: shop.name
+            }}
+          {%- endif -%}
 
-        {%- if section.settings.eyebrow != blank -%}
-          <p class="kefey-hero__eyebrow">{{ section.settings.eyebrow }}</p>
-        {%- endif -%}
+          {%- if section.settings.eyebrow != blank -%}
+            <p class="kefey-hero__eyebrow">{{ section.settings.eyebrow }}</p>
+          {%- endif -%}
 
-        {%- if section.settings.mood_star_text != blank -%}
-          <p class="kefey-hero__mood-star">{{ section.settings.mood_star_text }}</p>
-        {%- endif -%}
+          {%- if section.settings.mood_star_text != blank -%}
+            <p class="kefey-hero__mood-star">{{ section.settings.mood_star_text }}</p>
+          {%- endif -%}
 
-        {%- if section.settings.subheading != blank -%}
-          <p class="kefey-hero__subheading">{{ section.settings.subheading }}</p>
-        {%- endif -%}
+          {%- if section.settings.subheading != blank -%}
+            <p class="kefey-hero__subheading">{{ section.settings.subheading }}</p>
+          {%- endif -%}
 
-        <a
-          class="kefey-hero__cta"
-          href="{{ cta_href }}"
-          {% if cta_href contains '#' %}
-            data-kefey-scroll-cta
-          {% endif %}
-        >
-          SHOP NOW
-        </a>
+          <a
+            class="kefey-hero__cta"
+            href="{{ cta_href }}"
+            {% if cta_href contains '#' %}
+              data-kefey-scroll-cta
+            {% endif %}
+          >
+            SHOP NOW
+          </a>
 
-        {%- if section.settings.description != blank -%}
-          <p class="kefey-hero__description">{{ section.settings.description }}</p>
-        {%- endif -%}
+          {%- if section.settings.description != blank -%}
+            <p class="kefey-hero__description">{{ section.settings.description }}</p>
+          {%- endif -%}
 
-        {%- if section.blocks.size > 0 -%}
-          <div class="kefey-hero__benefits" role="list" aria-label="Product highlights">
-            {%- for block in section.blocks -%}
-              <div class="kefey-hero__benefit" role="listitem" {{ block.shopify_attributes }}>
-                <span class="kefey-hero__benefit-icon" aria-hidden="true">
-                  {%- if block.settings.icon_type == 'image' and block.settings.icon_image != blank -%}
-                    {{
-                      block.settings.icon_image
-                      | image_url: width: 120
-                      | image_tag:
-                        class: 'kefey-hero__benefit-image',
-                        widths: '40, 60, 80, 100, 120',
-                        sizes: '(min-width: 990px) var(--kefey-benefit-icon-size-desktop, 72px), var(--kefey-benefit-icon-size-mobile, 52px)',
-                        loading: 'lazy',
-                        alt: ''
-                    }}
-                  {%- elsif block.settings.icon_type == 'svg' and block.settings.icon_svg != blank -%}
-                    {{ block.settings.icon_svg }}
-                  {%- elsif block.settings.icon_image != blank -%}
-                    {{
-                      block.settings.icon_image
-                      | image_url: width: 120
-                      | image_tag:
-                        class: 'kefey-hero__benefit-image',
-                        widths: '40, 60, 80, 100, 120',
-                        sizes: '(min-width: 990px) var(--kefey-benefit-icon-size-desktop, 72px), var(--kefey-benefit-icon-size-mobile, 52px)',
-                        loading: 'lazy',
-                        alt: ''
-                    }}
-                  {%- elsif block.settings.icon_svg != blank -%}
-                    {{ block.settings.icon_svg }}
-                  {%- else -%}
-                    <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
-                      <path d="M12 2.6C7.2 2.6 3.3 6.5 3.3 11.3c0 6.2 6 10.2 8.3 11.5.2.1.5.1.7 0 2.3-1.2 8.3-5.3 8.3-11.5 0-4.8-3.9-8.7-8.6-8.7zm0 18.2c-1.7-1-6.8-4.5-6.8-9.5 0-3.8 3.1-6.9 6.8-6.9s6.8 3.1 6.8 6.9c0 5-5 8.5-6.8 9.5z"></path>
-                      <path d="M10.1 14.7l-2.2-2.2-1.2 1.2 3.4 3.4 6.7-6.7-1.2-1.2z"></path>
-                    </svg>
-                  {%- endif -%}
-                </span>
-                <span class="kefey-hero__benefit-label">{{ block.settings.label }}</span>
-              </div>
-            {%- endfor -%}
-          </div>
-        {%- endif -%}
-      </div>
+          {%- if section.blocks.size > 0 -%}
+            <div class="kefey-hero__benefits" role="list" aria-label="Product highlights">
+              {%- for block in section.blocks -%}
+                <div class="kefey-hero__benefit" role="listitem" {{ block.shopify_attributes }}>
+                  <span class="kefey-hero__benefit-icon" aria-hidden="true">
+                    {%- if block.settings.icon_type == 'image' and block.settings.icon_image != blank -%}
+                      {{
+                        block.settings.icon_image
+                        | image_url: width: 120
+                        | image_tag:
+                          class: 'kefey-hero__benefit-image',
+                          widths: '40, 60, 80, 100, 120',
+                          sizes: '(min-width: 990px) var(--kefey-benefit-icon-size-desktop, 72px), var(--kefey-benefit-icon-size-mobile, 52px)',
+                          loading: 'lazy',
+                          alt: ''
+                      }}
+                    {%- elsif block.settings.icon_type == 'svg' and block.settings.icon_svg != blank -%}
+                      {{ block.settings.icon_svg }}
+                    {%- elsif block.settings.icon_image != blank -%}
+                      {{
+                        block.settings.icon_image
+                        | image_url: width: 120
+                        | image_tag:
+                          class: 'kefey-hero__benefit-image',
+                          widths: '40, 60, 80, 100, 120',
+                          sizes: '(min-width: 990px) var(--kefey-benefit-icon-size-desktop, 72px), var(--kefey-benefit-icon-size-mobile, 52px)',
+                          loading: 'lazy',
+                          alt: ''
+                      }}
+                    {%- elsif block.settings.icon_svg != blank -%}
+                      {{ block.settings.icon_svg }}
+                    {%- else -%}
+                      <svg viewBox="0 0 24 24" focusable="false" aria-hidden="true">
+                        <path d="M12 2.6C7.2 2.6 3.3 6.5 3.3 11.3c0 6.2 6 10.2 8.3 11.5.2.1.5.1.7 0 2.3-1.2 8.3-5.3 8.3-11.5 0-4.8-3.9-8.7-8.6-8.7zm0 18.2c-1.7-1-6.8-4.5-6.8-9.5 0-3.8 3.1-6.9 6.8-6.9s6.8 3.1 6.8 6.9c0 5-5 8.5-6.8 9.5z"></path>
+                        <path d="M10.1 14.7l-2.2-2.2-1.2 1.2 3.4 3.4 6.7-6.7-1.2-1.2z"></path>
+                      </svg>
+                    {%- endif -%}
+                  </span>
+                  <span class="kefey-hero__benefit-label">{{ block.settings.label }}</span>
+                </div>
+              {%- endfor -%}
+            </div>
+          {%- endif -%}
+        </div>
 
-      <div class="kefey-hero__media">
-        {%- if section.settings.product_image != blank -%}
-          {{
-            section.settings.product_image
-            | image_url: width: 1200
-            | image_tag:
-              class: 'kefey-hero__product',
-              widths: '420, 640, 860, 1200',
-              sizes: '(min-width: 990px) 42vw, 82vw',
-              loading: 'lazy',
-              alt: shop.name
-          }}
-        {%- endif -%}
+        <div class="kefey-hero__media">
+          {%- if section.settings.product_image != blank -%}
+            {{
+              section.settings.product_image
+              | image_url: width: 1200
+              | image_tag:
+                class: 'kefey-hero__product',
+                widths: '420, 640, 860, 1200',
+                sizes: '(min-width: 990px) 42vw, 82vw',
+                loading: 'lazy',
+                alt: shop.name
+            }}
+          {%- endif -%}
+        </div>
       </div>
     </div>
-  </div>
+  {%- endif -%}
 </section>
 
 {% schema %}
@@ -258,6 +297,32 @@
   "name": "Kefey Hero",
   "class": "section-kefey-hero",
   "settings": [
+    { "type": "header", "content": "Seasonal campaign banner" },
+    {
+      "type": "checkbox",
+      "id": "campaign_banner_enabled",
+      "label": "Use Christmas / campaign banner",
+      "default": false,
+      "info": "Shows full artwork banners and hides text/icons overlays. Turn OFF after Christmas to restore the normal product hero."
+    },
+    {
+      "type": "text",
+      "id": "campaign_banner_asset_desktop",
+      "label": "Campaign banner asset (desktop)",
+      "default": "kefey-product-christmas-banner-desktop.png"
+    },
+    {
+      "type": "text",
+      "id": "campaign_banner_asset_mobile",
+      "label": "Campaign banner asset (mobile)",
+      "default": "kefey-product-christmas-banner-mobile.png"
+    },
+    {
+      "type": "url",
+      "id": "campaign_banner_link",
+      "label": "Campaign banner click URL",
+      "info": "Defaults to the SHOP NOW / purchase section link when empty."
+    },
     { "type": "header", "content": "Images" },
     { "type": "image_picker", "id": "logo_image", "label": "White logo image" },
     { "type": "image_picker", "id": "background_image", "label": "Background image (desktop / default)" },

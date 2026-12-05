@@ -76,6 +76,10 @@
         "benefit_t7rXMW"
       ],
       "settings": {
+        "campaign_banner_enabled": true,
+        "campaign_banner_asset_desktop": "kefey-product-christmas-banner-desktop.png",
+        "campaign_banner_asset_mobile": "kefey-product-christmas-banner-mobile.png",
+        "campaign_banner_link": "#kefey-purchase",
         "background_image": "shopify://shop_images/product-desktop_a0f46b40-b548-4f67-9eff-ad40825bd0e9.png",
         "background_image_mobile": "shopify://shop_images/product-mobile_f1a6a582-0053-478a-9729-c2dfc0e55acf.png",
         "mobile_background_image_position": "center center",
