@@ -33,7 +33,7 @@
   if section.settings.campaign_banner_enabled
     assign campaign_banner = true
   endif
-  assign campaign_asset = section.settings.campaign_banner_asset | default: 'kefey-home-christmas-banner.jpg' | strip
+  assign campaign_asset = section.settings.campaign_banner_asset | default: 'kefey-home-christmas-banner.png' | strip
   assign campaign_asset_mobile = section.settings.campaign_banner_asset_mobile | default: 'kefey-home-christmas-banner-mobile.png' | strip
   assign campaign_overlay = section.settings.overlay_opacity
   if campaign_banner
@@ -181,7 +181,7 @@
       "type": "text",
       "id": "campaign_banner_asset",
       "label": "Campaign banner asset (desktop)",
-      "default": "kefey-home-christmas-banner.jpg",
+      "default": "kefey-home-christmas-banner.png",
       "info": "File must exist in theme assets/."
     },
     {
