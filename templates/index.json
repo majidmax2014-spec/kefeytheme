@@ -15,8 +15,8 @@
         "slide_f63LM7": {
           "type": "slide",
           "settings": {
-            "desktop_bg_image": "shopify://shop_images/home-banner.jpg",
-            "mobile_bg_image": "shopify://shop_images/Mobile-Banners.png",
+            "desktop_bg_image": "shopify://shop_images/Home_Page.png",
+            "mobile_bg_image": "shopify://shop_images/mobile.png",
             "heading": "",
             "subheading": "",
             "body_text": "",
