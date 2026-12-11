@@ -20,7 +20,11 @@
     <div class="kf-ingr__text">{{ section.settings.text }}</div>
   </div>
   {%- if mode == 'baked' -%}
-    {{ img | image_url: width: 1200 | image_tag: loading: 'lazy', class: 'kf-ingr__mobile-img', alt: '' }}
+    {%- if section.settings.mobile_image != blank -%}
+      {{ section.settings.mobile_image | image_url: width: 1200 | image_tag: loading: 'lazy', class: 'kf-ingr__mobile-img', sizes: '100vw', widths: '600, 900, 1200', alt: '' }}
+    {%- else -%}
+      <div class="kf-ingr__mobile-crop" role="presentation" style="background-image: url('{{ img | image_url: width: 1440 }}');"></div>
+    {%- endif -%}
   {%- endif -%}
 </section>
 {% schema %}
@@ -29,6 +33,7 @@
   "settings": [
     { "type": "image_picker", "id": "image", "label": "Image" },
     { "type": "checkbox", "id": "image_has_text", "label": "Image already has the heading and pills in it", "info": "On for the current banner.jpg: desktop shows the image as is, mobile shows live text with a crop of the product. Turn off once you have a photo with no text, and the text below is laid over it.", "default": true },
+    { "type": "image_picker", "id": "mobile_image", "label": "Mobile image (optional)", "info": "Shown under the text on mobile. Use a photo with no text in it. If empty, only the right side of the main image (the product) is shown." },
     { "type": "text", "id": "alt", "label": "Image alt text", "default": "Kefey Mood Gummies with ashwagandha, gotu kola, maca root, verbena, milk thistle, Korean red ginseng, zinc and moringa leaf" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Bold text turns yellow.", "default": "There's a reason we show you <strong>every ingredient.</strong>" },
     { "type": "textarea", "id": "pills", "label": "Ingredients", "info": "Separate with commas.", "default": "Ashwagandha, Gotu kola, Maca root, Verbena, Milk thistle, Korean red ginseng, Zinc, Moringa leaf" },
