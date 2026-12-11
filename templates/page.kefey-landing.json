@@ -111,6 +111,7 @@
         "b_1": {
           "type": "video",
           "settings": {
+            "video": "shopify://files/videos/video09.MOV",
             "note": "Sarah video: more support, fewer steps",
             "quote": "“One gummy instead of a shelf full.”"
           }
@@ -118,6 +119,7 @@
         "b_2": {
           "type": "video",
           "settings": {
+            "video": "shopify://files/videos/video01.mov",
             "note": "James video: steady energy",
             "quote": "“I swapped my afternoon coffee for these.”"
           }
@@ -125,6 +127,7 @@
         "b_3": {
           "type": "video",
           "settings": {
+            "video": "shopify://files/videos/KEFEY_REEL13_D1_6579c1b6-643c-4d1a-bff9-95e55dbfb5fa.mp4",
             "note": "Aisha video: made to be enjoyed",
             "quote": "“A routine I actually look forward to.”"
           }
@@ -132,6 +135,7 @@
         "b_4": {
           "type": "video",
           "settings": {
+            "video": "shopify://files/videos/video04.MP4",
             "note": "Unboxing or taste test",
             "quote": "“The taste alone made this different.”"
           }
@@ -199,6 +203,7 @@
     "ingredients": {
       "type": "kefey-ingredients",
       "settings": {
+        "image": "shopify://shop_images/ingredients-banner.jpg",
         "image_has_text": true,
         "alt": "Kefey Mood Gummies with ashwagandha, gotu kola, maca root, verbena, milk thistle, Korean red ginseng, zinc and moringa leaf",
         "heading": "There's a reason we show you <strong>every ingredient.</strong>",
