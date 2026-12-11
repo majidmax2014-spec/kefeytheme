@@ -1,0 +1,33 @@
+{%- render 'kefey-assets' -%}
+<section class="kf kf__section-pad kf-reviews">
+  <div class="kf__inner">
+    <h2 class="kf-h2 kf-h2--marker">{{ section.settings.heading }}</h2>
+    <div class="kf-reviews__grid">
+      {%- for block in section.blocks -%}
+        <figure class="kf-review" {{ block.shopify_attributes }}>
+          <blockquote>“{{ block.settings.quote }}”</blockquote>
+          <figcaption>{{ block.settings.name }}</figcaption>
+        </figure>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Kefey: reviews",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italic text gets the yellow marker.", "default": "<em>What our customers say</em>" }
+  ],
+  "blocks": [
+    {
+      "type": "review",
+      "name": "Review",
+      "settings": [
+        { "type": "textarea", "id": "quote", "label": "Quote", "info": "Quote marks are added for you.", "default": "I love that it supports focus without making me anxious." },
+        { "type": "text", "id": "name", "label": "Name", "default": "Rashi" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Kefey: reviews", "blocks": [ { "type": "review" }, { "type": "review" }, { "type": "review" }, { "type": "review" } ] } ]
+}
+{% endschema %}
