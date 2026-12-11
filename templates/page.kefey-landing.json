@@ -100,7 +100,7 @@
     "badges": {
       "type": "kefey-badge-strip",
       "settings": {
-        "items": "Sugar-free, Vegan, Halal, Gelatin-free, Gluten-free, Non-GMO, GMP certified, Made in the USA",
+        "items": "Sugar-free, Vegan, Non GMO, Gelatin-free, Gluten-free, Eco-Friendly, GMP certified, Made in the USA",
         "scroll": true,
         "speed": 40,
         "bg": "#dd6147",
