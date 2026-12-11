@@ -1,0 +1,33 @@
+{%- comment -%}
+  Replaces price tokens in a piece of text with live prices from a product.
+  Tokens: [price] one-time price, [sub_price] subscription price, [per_day] subscription price ÷ days.
+  Params: text, p (product), variant_title (which variant to read, e.g. "2 Pack"), days (supply of that variant).
+{%- endcomment -%}
+{%- liquid
+  if p == blank
+    echo text | replace: '[price]', '' | replace: '[sub_price]', '' | replace: '[per_day]', ''
+  else
+  assign tv = p.selected_or_first_available_variant
+  assign want = variant_title | strip | downcase
+  for v in p.variants
+    assign have = v.title | strip | downcase
+    if have == want
+      assign tv = v
+    endif
+  endfor
+  assign one = tv.price
+  assign sub = tv.price
+  if tv.selling_plan_allocations.size > 0
+    assign sub = tv.selling_plan_allocations.first.price
+  endif
+  assign d = days | default: 30
+  if d < 1
+    assign d = 30
+  endif
+  assign per = sub | divided_by: d
+  assign one_m = one | money_without_trailing_zeros
+  assign sub_m = sub | money
+  assign per_m = per | money
+  echo text | replace: '[price]', one_m | replace: '[sub_price]', sub_m | replace: '[per_day]', per_m
+  endif
+-%}

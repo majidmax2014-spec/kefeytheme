@@ -1,0 +1,11 @@
+{%- comment -%}
+  Loads the Kefey fonts and stylesheet. Rendered at the top of every kefey-* section.
+  Fonts are self-hosted from the theme's assets (Poppins and Special Gothic Expanded One, both SIL Open Font License).
+{%- endcomment -%}
+<style>
+  @font-face { font-family: "Special Gothic Expanded One"; src: url("{{ 'kefey-special-gothic-expanded-one.woff2' | asset_url }}") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Poppins"; src: url("{{ 'kefey-poppins-400.woff2' | asset_url }}") format("woff2"); font-weight: 400; font-display: swap; }
+  @font-face { font-family: "Poppins"; src: url("{{ 'kefey-poppins-600.woff2' | asset_url }}") format("woff2"); font-weight: 500 600; font-display: swap; }
+  @font-face { font-family: "Poppins"; src: url("{{ 'kefey-poppins-700.woff2' | asset_url }}") format("woff2"); font-weight: 700 800; font-display: swap; }
+</style>
+{{ 'kefey-landing.css' | asset_url | stylesheet_tag }}
