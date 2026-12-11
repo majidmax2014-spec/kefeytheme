@@ -1,0 +1,37 @@
+{%- render 'kefey-assets' -%}
+{%- liquid
+  assign kp = section.settings.product
+  if kp == blank
+    assign kp = product
+  endif
+-%}
+<section class="kf kf__section-pad kf-final">
+  <div class="kf__inner">
+    <h2 class="kf-h2">{%- render 'kefey-tokens', text: section.settings.heading, p: kp, variant_title: section.settings.price_variant, days: section.settings.price_days -%}</h2>
+    <div class="kf-final__text">{%- render 'kefey-tokens', text: section.settings.text, p: kp, variant_title: section.settings.price_variant, days: section.settings.price_days -%}</div>
+    {%- if section.settings.button_label != blank -%}
+      <a class="kf-btn kf-btn--yellow" href="{{ section.settings.button_link | default: '#kefey-buy' }}">{{ section.settings.button_label }}</a>
+    {%- endif -%}
+  </div>
+</section>
+{%- if section.settings.disclaimer != blank -%}
+  <div class="kf kf-disclaimer">{{ section.settings.disclaimer }}</div>
+{%- endif -%}
+{% schema %}
+{
+  "name": "Kefey: final CTA",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Bold text turns yellow. [per_day], [price] and [sub_price] fill in live prices.", "default": "★ Live full, from <strong>[per_day]</strong> a day ★" },
+    { "type": "richtext", "id": "text", "label": "Text", "info": "Bold text turns yellow and larger.", "default": "<p>Subscribe and save <strong>10%</strong>, free US delivery, cancel anytime. Plus <strong>25%</strong> off your order with code <strong>MERRY25.</strong></p>" },
+    { "type": "text", "id": "button_label", "label": "Button label", "default": "Choose your pack" },
+    { "type": "url", "id": "button_link", "label": "Button link", "info": "Leave empty to scroll up to the buy box." },
+    { "type": "header", "content": "Live prices" },
+    { "type": "product", "id": "product", "label": "Product for prices", "info": "Leave empty on a product page. On a normal page, pick the product so [price], [sub_price] and [per_day] fill in." },
+    { "type": "text", "id": "price_variant", "label": "Variant to quote", "default": "2 Pack" },
+    { "type": "number", "id": "price_days", "label": "Days of supply in that variant", "default": 30 },
+    { "type": "header", "content": "Disclaimer" },
+    { "type": "textarea", "id": "disclaimer", "label": "Disclaimer under section", "default": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure or prevent any disease." }
+  ],
+  "presets": [ { "name": "Kefey: final CTA" } ]
+}
+{% endschema %}

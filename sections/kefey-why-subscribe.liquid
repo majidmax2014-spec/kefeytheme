@@ -1,0 +1,48 @@
+{%- render 'kefey-assets' -%}
+{%- liquid
+  assign kp = section.settings.product
+  if kp == blank
+    assign kp = product
+  endif
+-%}
+<section class="kf kf__section-pad kf-why" style="background: {{ section.settings.bg }};">
+  <div class="kf__inner">
+    <h2 class="kf-h2">{{ section.settings.heading }}</h2>
+    <div class="kf-cards kf-cards--3">
+      {%- for block in section.blocks -%}
+        <div class="kf-card" style="background: {{ block.settings.bg }}; color: {{ block.settings.text_color }};" {{ block.shopify_attributes }}>
+          <h3 class="kf-card__title" style="color: {{ block.settings.title_color }};">{{ block.settings.title }}</h3>
+          <p class="kf-card__text">{%- render 'kefey-tokens', text: block.settings.text, p: kp, variant_title: section.settings.price_variant, days: section.settings.price_days -%}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Kefey: why subscribe",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Why subscribe and save?" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#F6E1D8" },
+    { "type": "header", "content": "Live prices" },
+    { "type": "product", "id": "product", "label": "Product for prices", "info": "Leave empty on a product page. On a normal page, pick the product so [price], [sub_price] and [per_day] fill in." },
+    { "type": "text", "id": "price_variant", "label": "Variant to quote", "default": "2 Pack" },
+    { "type": "number", "id": "price_days", "label": "Days of supply in that variant", "default": 30 }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Card",
+      "limit": 6,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "10% off" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Every order, every month.", "info": "You can use [price], [sub_price] and [per_day]." },
+        { "type": "color", "id": "bg", "label": "Card colour", "default": "#C13A4C" },
+        { "type": "color", "id": "title_color", "label": "Title colour", "default": "#FFD7C8" },
+        { "type": "color", "id": "text_color", "label": "Text colour", "default": "#FFFFFF" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Kefey: why subscribe", "blocks": [ { "type": "card" }, { "type": "card" }, { "type": "card" } ] } ]
+}
+{% endschema %}

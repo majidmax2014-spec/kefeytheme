@@ -1,0 +1,18 @@
+{%- render 'kefey-assets' -%}
+<div class="kf kf-strip" style="background: {{ section.settings.bg }}; color: {{ section.settings.color }};">
+  {%- assign items = section.settings.items | split: ',' -%}
+  <ul class="kf-strip__list">
+    {%- for item in items -%}{%- assign t = item | strip -%}{%- if t != blank -%}<li>{{ t }}</li>{%- endif -%}{%- endfor -%}
+  </ul>
+</div>
+{% schema %}
+{
+  "name": "Kefey: badge strip",
+  "settings": [
+    { "type": "textarea", "id": "items", "label": "Badges", "info": "Separate with commas.", "default": "Sugar-free, Vegan, Halal, Gelatin-free, Gluten-free, Non-GMO, GMP certified, Made in the USA" },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#DD6147" },
+    { "type": "color", "id": "color", "label": "Text", "default": "#FFFFFF" }
+  ],
+  "presets": [ { "name": "Kefey: badge strip" } ]
+}
+{% endschema %}

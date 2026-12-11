@@ -1,0 +1,39 @@
+{%- render 'kefey-assets' -%}
+{%- liquid
+  assign img = section.settings.image
+  assign mode = 'live'
+  if section.settings.image_has_text and img != blank
+    assign mode = 'baked'
+  endif
+-%}
+<section class="kf kf-ingr kf-ingr--{{ mode }}"
+  {% if mode == 'live' and img != blank %}style="background-image: url('{{ img | image_url: width: 2400 }}');"{% endif %}>
+  {%- if mode == 'baked' -%}
+    {{ img | image_url: width: 2400 | image_tag: loading: 'lazy', class: 'kf-ingr__img kf-ingr__img--desktop', sizes: '100vw', widths: '750, 1100, 1500, 2000, 2400', alt: section.settings.alt }}
+  {%- endif -%}
+  <div class="kf-ingr__content">
+    <h2 class="kf-h1">{{ section.settings.heading }}</h2>
+    {%- assign pills = section.settings.pills | split: ',' -%}
+    <ul class="kf-pills">
+      {%- for p in pills -%}{%- assign t = p | strip -%}{%- if t != blank -%}<li>{{ t }}</li>{%- endif -%}{%- endfor -%}
+    </ul>
+    <div class="kf-ingr__text">{{ section.settings.text }}</div>
+  </div>
+  {%- if mode == 'baked' -%}
+    {{ img | image_url: width: 1200 | image_tag: loading: 'lazy', class: 'kf-ingr__mobile-img', alt: '' }}
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Kefey: ingredients",
+  "settings": [
+    { "type": "image_picker", "id": "image", "label": "Image" },
+    { "type": "checkbox", "id": "image_has_text", "label": "Image already has the heading and pills in it", "info": "On for the current banner.jpg: desktop shows the image as is, mobile shows live text with a crop of the product. Turn off once you have a photo with no text, and the text below is laid over it.", "default": true },
+    { "type": "text", "id": "alt", "label": "Image alt text", "default": "Kefey Mood Gummies with ashwagandha, gotu kola, maca root, verbena, milk thistle, Korean red ginseng, zinc and moringa leaf" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Bold text turns yellow.", "default": "There's a reason we show you <strong>every ingredient.</strong>" },
+    { "type": "textarea", "id": "pills", "label": "Ingredients", "info": "Separate with commas.", "default": "Ashwagandha, Gotu kola, Maca root, Verbena, Milk thistle, Korean red ginseng, Zinc, Moringa leaf" },
+    { "type": "richtext", "id": "text", "label": "Text", "default": "<p><strong>7 botanical extracts</strong> plus zinc, in one star-shaped gummy. No sugar, gelatin, gluten, dairy, soy, synthetic colours or palm oil.</p>" }
+  ],
+  "presets": [ { "name": "Kefey: ingredients" } ]
+}
+{% endschema %}

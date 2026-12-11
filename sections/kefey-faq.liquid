@@ -1,0 +1,47 @@
+{%- render 'kefey-assets' -%}
+<section class="kf kf__section-pad kf-faq">
+  <div class="kf__inner">
+    <h2 class="kf-h2">{{ section.settings.heading }}</h2>
+    <div class="kf-faq__list">
+      {%- for block in section.blocks -%}
+        <details {{ block.shopify_attributes }}>
+          <summary>{{ block.settings.question }}</summary>
+          <div class="kf-faq__answer">{{ block.settings.answer }}</div>
+        </details>
+      {%- endfor -%}
+    </div>
+  </div>
+  {%- if section.settings.schema -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {%- for block in section.blocks -%}
+            { "@type": "Question", "name": {{ block.settings.question | json }}, "acceptedAnswer": { "@type": "Answer", "text": {{ block.settings.answer | strip_html | json }} } }{%- unless forloop.last -%},{%- endunless -%}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+</section>
+{% schema %}
+{
+  "name": "Kefey: FAQ",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "Questions" },
+    { "type": "checkbox", "id": "schema", "label": "Add FAQ data for Google", "default": true }
+  ],
+  "blocks": [
+    {
+      "type": "question",
+      "name": "Question",
+      "settings": [
+        { "type": "text", "id": "question", "label": "Question", "default": "How do I take them?" },
+        { "type": "richtext", "id": "answer", "label": "Answer", "default": "<p>Answer goes here.</p>" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Kefey: FAQ", "blocks": [ { "type": "question" }, { "type": "question" }, { "type": "question" } ] } ]
+}
+{% endschema %}

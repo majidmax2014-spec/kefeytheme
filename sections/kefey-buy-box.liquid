@@ -1,0 +1,378 @@
+{%- render 'kefey-assets' -%}
+{%- liquid
+  assign kp = section.settings.product
+  if kp == blank
+    assign kp = product
+  endif
+-%}
+{%- if kp == blank -%}
+  <div class="kf"><div class="kf__inner" style="padding: 40px 20px; text-align: center;">Kefey buy box: choose a product in this section's settings.</div></div>
+{%- else -%}
+{%- liquid
+  assign current_variant = kp.selected_or_first_available_variant
+  assign form_id = 'kf-form-' | append: section.id
+
+  assign has_plans = false
+  if kp.selling_plan_groups.size > 0
+    assign has_plans = true
+  endif
+
+  assign start_plan = section.settings.default_plan
+  if has_plans == false
+    assign start_plan = 'once'
+  endif
+
+  comment
+    Work out the lowest price per day across packs, used for [per_day] in the heading.
+  endcomment
+  assign best_per_day = 0
+  assign best_set = false
+  for variant in kp.variants
+    assign days = 0
+    for block in section.blocks
+      if block.type == 'pack'
+        assign a = block.settings.variant_title | strip | downcase
+        assign b = variant.title | strip | downcase
+        if a == b
+          assign days = block.settings.days
+        endif
+      endif
+    endfor
+    assign p = variant.price
+    if has_plans and variant.selling_plan_allocations.size > 0
+      assign p = variant.selling_plan_allocations.first.price
+    endif
+    if days > 0
+      assign per = p | divided_by: days
+      if best_set == false or per < best_per_day
+        assign best_per_day = per
+        assign best_set = true
+      endif
+    endif
+  endfor
+  assign per_day_money = best_per_day | money_without_trailing_zeros
+  if best_set == false
+    assign per_day_money = ''
+  endif
+-%}
+
+<section id="kefey-buy" class="kf kf-buy" data-kf-buy="{{ section.id }}">
+  <div class="kf__inner kf-buy__grid">
+
+    {%- comment -%} Gallery: uses the product's own images, in the order set on the product page in Shopify admin. {%- endcomment -%}
+    {%- assign images = kp.media | where: 'media_type', 'image' -%}
+    <div class="kf-gallery">
+      <div class="kf-gallery__main">
+        {%- if images.size > 0 -%}
+          {%- assign main_alt = images.first.alt | default: kp.title -%}
+          {{ images.first | image_url: width: 1200 | image_tag: loading: 'eager', fetchpriority: 'high', sizes: '(min-width: 990px) 600px, 100vw', widths: '400, 600, 800, 1000, 1200', data-kf-main: 'true', alt: main_alt }}
+        {%- else -%}
+          {{ 'product-1' | placeholder_svg_tag }}
+        {%- endif -%}
+      </div>
+      {%- if images.size > 1 -%}
+        <div class="kf-gallery__thumbs">
+          {%- for image in images limit: 8 -%}
+            <button type="button" class="kf-gallery__thumb" data-kf-thumb data-src="{{ image | image_url: width: 1200 }}" data-alt="{{ image.alt | default: kp.title | escape }}" aria-label="Show image {{ forloop.index }}" {% if forloop.first %}aria-current="true"{% endif %}>
+              {{ image | image_url: width: 240 | image_tag: loading: 'lazy', alt: '' }}
+            </button>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    <div class="kf-buy__info">
+      {%- if section.settings.tag != blank -%}<span class="kf-tag">{{ section.settings.tag }}</span>{%- endif -%}
+      <h1 class="kf-h1">{{ section.settings.heading | replace: '[per_day]', per_day_money }}</h1>
+      {%- if section.settings.intro != blank -%}<div class="kf-buy__intro">{{ section.settings.intro }}</div>{%- endif -%}
+
+      {%- assign bullets = section.blocks | where: 'type', 'bullet' -%}
+      {%- if bullets.size > 0 -%}
+        <ul class="kf-checks">
+          {%- for block in bullets -%}<li {{ block.shopify_attributes }}><span>{{ block.settings.text }}</span></li>{%- endfor -%}
+        </ul>
+      {%- endif -%}
+
+      {%- form 'product', kp, id: form_id, class: 'kf-form', novalidate: 'novalidate', data-type: 'add-to-cart-form' -%}
+        <input type="hidden" name="id" value="{{ current_variant.id }}" data-kf-variant-input>
+        <input type="hidden" name="quantity" value="1">
+        {%- if has_plans -%}
+          <input type="hidden" name="selling_plan" value="" data-kf-plan-input {% if start_plan == 'once' %}disabled{% endif %}>
+        {%- endif -%}
+
+        {%- if kp.has_only_default_variant == false -%}
+          <p class="kf-step">{{ section.settings.step_1 }}</p>
+          <fieldset class="kf-packs">
+            <legend class="kf-sr">{{ section.settings.step_1 }}</legend>
+            {%- for variant in kp.variants -%}
+              {%- liquid
+                assign pack = nil
+                for block in section.blocks
+                  if block.type == 'pack'
+                    assign a = block.settings.variant_title | strip | downcase
+                    assign b = variant.title | strip | downcase
+                    if a == b
+                      assign pack = block
+                    endif
+                  endif
+                endfor
+                assign from_price = variant.price
+                if has_plans and variant.selling_plan_allocations.size > 0
+                  assign from_price = variant.selling_plan_allocations.first.price
+                endif
+              -%}
+              <label class="kf-choice" {% if pack %}{{ pack.shopify_attributes }}{% endif %}>
+                {%- if pack and pack.settings.badge != blank -%}<span class="kf-badge">{{ pack.settings.badge }}</span>{%- endif -%}
+                <input type="radio" name="kf-pack-{{ section.id }}" value="{{ variant.id }}" data-kf-pack {% if variant.id == current_variant.id %}checked{% endif %} {% unless variant.available %}disabled{% endunless %}>
+                <span class="kf-choice__box">
+                  <span class="kf-pack__title">{{ variant.title }}</span>
+                  {%- if pack and pack.settings.subtitle != blank -%}<span class="kf-pack__meta">{{ pack.settings.subtitle }}</span>{%- endif -%}
+                  <span class="kf-pack__price">
+                    {%- if variant.available -%}From {{ from_price | money }}{%- else -%}Sold out{%- endif -%}
+                  </span>
+                </span>
+              </label>
+            {%- endfor -%}
+          </fieldset>
+        {%- endif -%}
+
+        {%- if has_plans -%}
+          <p class="kf-step">{{ section.settings.step_2 }}</p>
+          <fieldset class="kf-plans">
+            <legend class="kf-sr">{{ section.settings.step_2 }}</legend>
+            <label class="kf-choice kf-plan">
+              <input type="radio" name="kf-plan-{{ section.id }}" value="subscribe" data-kf-plan {% if start_plan == 'subscribe' %}checked{% endif %}>
+              <span class="kf-choice__box">
+                <span class="kf-plan__dot" aria-hidden="true"></span>
+                <span><span class="kf-plan__title">{{ section.settings.sub_title }}</span><span class="kf-plan__meta">{{ section.settings.sub_text }}</span></span>
+                <span class="kf-plan__price" data-kf-sub-price></span>
+              </span>
+            </label>
+            <label class="kf-choice kf-plan">
+              <input type="radio" name="kf-plan-{{ section.id }}" value="once" data-kf-plan {% if start_plan == 'once' %}checked{% endif %}>
+              <span class="kf-choice__box">
+                <span class="kf-plan__dot" aria-hidden="true"></span>
+                <span><span class="kf-plan__title">{{ section.settings.once_title }}</span><span class="kf-plan__meta">{{ section.settings.once_text }}</span></span>
+                <span class="kf-plan__price" data-kf-once-price>{{ current_variant.price | money }}</span>
+              </span>
+            </label>
+          </fieldset>
+        {%- endif -%}
+
+        <div class="kf-price" aria-live="polite">
+          <span class="kf-price__now" data-kf-now>{{ current_variant.price | money }}</span>
+          <s class="kf-price__was" data-kf-was></s>
+          <span class="kf-price__day" data-kf-day></span>
+        </div>
+
+        <button type="submit" name="add" class="kf-btn kf-btn--red" data-kf-submit {% unless current_variant.available %}disabled{% endunless %}>
+          {{ section.settings.atc_label }}
+        </button>
+        <div class="kf-error" role="alert" hidden data-kf-error></div>
+      {%- endform -%}
+
+      {%- if section.settings.promo != blank -%}<div class="kf-promo">{{ section.settings.promo }}</div>{%- endif -%}
+
+      {%- assign trust = section.blocks | where: 'type', 'trust' -%}
+      {%- if trust.size > 0 -%}
+        <div class="kf-trust">
+          {%- for block in trust -%}
+            <div class="kf-trust__item" {{ block.shopify_attributes }}>
+              {%- render 'kefey-icon', icon: block.settings.icon -%}
+              <span>{{ block.settings.label }}</span>
+            </div>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+
+  <script type="application/json" data-kf-data>
+    {
+      "moneyFormat": {{ shop.money_format | strip_html | json }},
+      "atcLabel": {{ section.settings.atc_label | json }},
+      "soldOut": "Sold out",
+      "perDaySuffix": {{ section.settings.per_day_suffix | json }},
+      "variants": [
+        {%- for variant in kp.variants -%}
+          {%- liquid
+            assign days = 0
+            for block in section.blocks
+              if block.type == 'pack'
+                assign a = block.settings.variant_title | strip | downcase
+                assign b = variant.title | strip | downcase
+                if a == b
+                  assign days = block.settings.days
+                endif
+              endif
+            endfor
+          -%}
+          {
+            "id": {{ variant.id }},
+            "available": {{ variant.available | json }},
+            "price": {{ variant.price }},
+            "compare": {{ variant.compare_at_price | default: 0 }},
+            "days": {{ days | default: 0 }},
+            "plan": {%- if variant.selling_plan_allocations.size > 0 -%}{ "id": {{ variant.selling_plan_allocations.first.selling_plan.id }}, "price": {{ variant.selling_plan_allocations.first.price }} }{%- else -%}null{%- endif -%}
+          }{%- unless forloop.last -%},{%- endunless -%}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+  <script>
+    (function () {
+      var root = document.querySelector('[data-kf-buy="{{ section.id }}"]');
+      if (!root) return;
+      var data = JSON.parse(root.querySelector('[data-kf-data]').textContent);
+
+      function formatMoney(cents) {
+        var fmt = data.moneyFormat || '{% raw %}${{amount}}{% endraw %}';
+        var amount = (cents / 100);
+        function sep(n, d, t, s) {
+          var parts = n.toFixed(d).split('.');
+          parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, t);
+          return parts.join(s);
+        }
+        return fmt.replace(/\{\{\s*(\w+)\s*\}\}/, function (_, k) {
+          if (k === 'amount_no_decimals') return sep(amount, 0, ',', '.');
+          if (k === 'amount_with_comma_separator') return sep(amount, 2, '.', ',');
+          if (k === 'amount_no_decimals_with_comma_separator') return sep(amount, 0, '.', ',');
+          if (k === 'amount_with_apostrophe_separator') return sep(amount, 2, "'", '.');
+          return sep(amount, 2, ',', '.');
+        });
+      }
+
+      var variantInput = root.querySelector('[data-kf-variant-input]');
+      var planInput = root.querySelector('[data-kf-plan-input]');
+      var subPrice = root.querySelector('[data-kf-sub-price]');
+      var oncePrice = root.querySelector('[data-kf-once-price]');
+      var now = root.querySelector('[data-kf-now]');
+      var was = root.querySelector('[data-kf-was]');
+      var day = root.querySelector('[data-kf-day]');
+      var submit = root.querySelector('[data-kf-submit]');
+      var subRadio = root.querySelector('[data-kf-plan][value="subscribe"]');
+
+      function current() {
+        var id = Number(variantInput.value);
+        for (var i = 0; i < data.variants.length; i++) if (data.variants[i].id === id) return data.variants[i];
+        return data.variants[0];
+      }
+      function planChoice() {
+        var checked = root.querySelector('[data-kf-plan]:checked');
+        return checked ? checked.value : 'once';
+      }
+
+      function update() {
+        var v = current();
+        var subscribe = planChoice() === 'subscribe' && v.plan;
+        if (subRadio) {
+          subRadio.disabled = !v.plan;
+          if (!v.plan && subRadio.checked) {
+            root.querySelector('[data-kf-plan][value="once"]').checked = true;
+            subscribe = false;
+          }
+        }
+        var price = subscribe ? v.plan.price : v.price;
+        var compare = subscribe ? v.price : (v.compare > v.price ? v.compare : 0);
+
+        if (planInput) {
+          planInput.disabled = !subscribe;
+          planInput.value = subscribe ? v.plan.id : '';
+        }
+        if (subPrice) subPrice.textContent = v.plan ? formatMoney(v.plan.price) : '';
+        if (oncePrice) oncePrice.textContent = formatMoney(v.price);
+        now.textContent = formatMoney(price);
+        was.textContent = compare ? formatMoney(compare) : '';
+        day.textContent = v.days ? formatMoney(Math.floor(price / v.days)) + ' ' + data.perDaySuffix : '';
+        submit.disabled = !v.available;
+        submit.textContent = v.available ? data.atcLabel + ' · ' + formatMoney(price) : data.soldOut;
+      }
+
+      root.querySelectorAll('[data-kf-pack]').forEach(function (r) {
+        r.addEventListener('change', function () { variantInput.value = r.value; update(); });
+      });
+      root.querySelectorAll('[data-kf-plan]').forEach(function (r) { r.addEventListener('change', update); });
+
+      var main = root.querySelector('[data-kf-main]');
+      root.querySelectorAll('[data-kf-thumb]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          if (!main) return;
+          main.removeAttribute('srcset');
+          main.src = btn.getAttribute('data-src');
+          main.alt = btn.getAttribute('data-alt');
+          root.querySelectorAll('[data-kf-thumb]').forEach(function (b) { b.removeAttribute('aria-current'); });
+          btn.setAttribute('aria-current', 'true');
+        });
+      });
+
+      update();
+    })();
+  </script>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Kefey: buy box",
+  "tag": "div",
+  "class": "kf-section",
+  "settings": [
+    { "type": "product", "id": "product", "label": "Product", "info": "Leave empty on a product page to use that page's product. Pick one when this section is on a normal page or the home page." },
+    { "type": "text", "id": "tag", "label": "Tag above heading", "default": "Plant-based mood supplement" },
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "[per_day] is replaced with the lowest price per day. Italic text gets the orange underline.", "default": "Your daily calm, from <em>[per_day]</em> a day" },
+    { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p><strong>Kefey Mood Gummies</strong> are one star-shaped supplement with ashwagandha, maca, Korean red ginseng and more, to support calm energy, focus and a balanced mood.</p>" },
+    { "type": "header", "content": "Choosing" },
+    { "type": "text", "id": "step_1", "label": "Pack step label", "default": "1. Choose your pack" },
+    { "type": "text", "id": "step_2", "label": "Purchase type step label", "default": "2. How do you want it?" },
+    { "type": "select", "id": "default_plan", "label": "Selected by default", "options": [ { "value": "subscribe", "label": "Subscribe" }, { "value": "once", "label": "One-time purchase" } ], "default": "subscribe" },
+    { "type": "text", "id": "sub_title", "label": "Subscribe title", "default": "Subscribe and save 10%" },
+    { "type": "text", "id": "sub_text", "label": "Subscribe note", "default": "Delivered every month, free. Cancel anytime." },
+    { "type": "text", "id": "once_title", "label": "One-time title", "default": "One-time purchase" },
+    { "type": "text", "id": "once_text", "label": "One-time note", "default": "Free US shipping" },
+    { "type": "text", "id": "per_day_suffix", "label": "Per-day suffix", "default": "a day" },
+    { "type": "text", "id": "atc_label", "label": "Add to cart label", "default": "Add to cart" },
+    { "type": "richtext", "id": "promo", "label": "Note under button", "default": "<p>Use code <strong>MERRY25</strong> at checkout for 25% off your order</p>" }
+  ],
+  "blocks": [
+    {
+      "type": "bullet",
+      "name": "Checklist line",
+      "settings": [ { "type": "text", "id": "text", "label": "Text", "default": "Steady energy without caffeine, jitters or crashes" } ]
+    },
+    {
+      "type": "pack",
+      "name": "Pack details",
+      "settings": [
+        { "type": "text", "id": "variant_title", "label": "Variant name", "info": "Must match the variant name exactly, for example 2 Pack.", "default": "1 Pack" },
+        { "type": "text", "id": "subtitle", "label": "Subtitle", "default": "15-day supply · 60 gummies" },
+        { "type": "number", "id": "days", "label": "Days of supply", "info": "Used to work out the price per day.", "default": 15 },
+        { "type": "text", "id": "badge", "label": "Badge", "info": "For example Most popular. Leave empty for none." }
+      ]
+    },
+    {
+      "type": "trust",
+      "name": "Trust icon",
+      "limit": 3,
+      "settings": [
+        { "type": "select", "id": "icon", "label": "Icon", "options": [ { "value": "truck", "label": "Truck" }, { "value": "shield", "label": "Shield" }, { "value": "refresh", "label": "Refresh" }, { "value": "star", "label": "Star" } ], "default": "truck" },
+        { "type": "text", "id": "label", "label": "Label", "default": "Free US shipping" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Kefey: buy box",
+      "blocks": [
+        { "type": "bullet", "settings": { "text": "Steady energy without caffeine, jitters or crashes" } },
+        { "type": "bullet", "settings": { "text": "Replaces up to 8 supplements with one daily ritual" } },
+        { "type": "bullet", "settings": { "text": "Sugar-free, vegan, halal and made in the USA" } },
+        { "type": "pack", "settings": { "variant_title": "1 Pack", "subtitle": "15-day supply · 60 gummies", "days": 15 } },
+        { "type": "pack", "settings": { "variant_title": "2 Pack", "subtitle": "30-day supply · 120 gummies", "days": 30, "badge": "Most popular" } },
+        { "type": "trust", "settings": { "icon": "truck", "label": "Free US shipping" } },
+        { "type": "trust", "settings": { "icon": "shield", "label": "Money-back guarantee" } },
+        { "type": "trust", "settings": { "icon": "refresh", "label": "Cancel anytime" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

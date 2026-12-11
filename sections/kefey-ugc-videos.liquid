@@ -1,0 +1,50 @@
+{%- render 'kefey-assets' -%}
+<section class="kf kf__section-pad kf-ugc">
+  <div class="kf__inner">
+    <h2 class="kf-h2">{{ section.settings.heading }}</h2>
+    {%- if section.settings.subheading != blank -%}<div class="kf-sub">{{ section.settings.subheading }}</div>{%- endif -%}
+    <div class="kf-ugc__grid">
+      {%- for block in section.blocks -%}
+        <div class="kf-ugc__item" {{ block.shopify_attributes }}>
+          <div class="kf-ugc__media">
+            {%- if block.settings.video != blank -%}
+              {{ block.settings.video | video_tag: controls: true, muted: true, playsinline: true, preload: 'metadata', image_size: '600x' }}
+            {%- elsif block.settings.image != blank -%}
+              {{ block.settings.image | image_url: width: 600 | image_tag: loading: 'lazy' }}
+            {%- else -%}
+              <div class="kf-ugc__placeholder">
+                {%- render 'kefey-icon', icon: 'play' -%}
+                <strong>UGC video goes here</strong>
+                <span>{{ block.settings.note }}</span>
+              </div>
+            {%- endif -%}
+          </div>
+          {%- if block.settings.quote != blank -%}<p class="kf-ugc__quote">{{ block.settings.quote }}</p>{%- endif -%}
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Kefey: UGC videos",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "Italic text gets the orange underline.", "default": "Joyful routines, shared <em>by real people</em>" },
+    { "type": "richtext", "id": "subheading", "label": "Subheading", "default": "<p>See how <strong>Kefey</strong> fits into a busy day, from the first coffee to winding down at night.</p>" }
+  ],
+  "blocks": [
+    {
+      "type": "video",
+      "name": "Video",
+      "limit": 8,
+      "settings": [
+        { "type": "video", "id": "video", "label": "Video", "info": "Upload in Content > Files, or here. Vertical 9:16 works best." },
+        { "type": "image_picker", "id": "image", "label": "Image instead of video" },
+        { "type": "text", "id": "note", "label": "Placeholder note", "info": "Only shown while no video or image is set.", "default": "Sarah video: more support, fewer steps" },
+        { "type": "text", "id": "quote", "label": "Quote under video", "default": "“One gummy instead of a shelf full.”" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Kefey: UGC videos", "blocks": [ { "type": "video" }, { "type": "video" }, { "type": "video" }, { "type": "video" } ] } ]
+}
+{% endschema %}

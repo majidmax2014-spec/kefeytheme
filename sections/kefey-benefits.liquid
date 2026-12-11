@@ -1,0 +1,38 @@
+{%- render 'kefey-assets' -%}
+<section class="kf kf__section-pad kf-benefits" style="background: {{ section.settings.bg }};">
+  <div class="kf__inner">
+    <h2 class="kf-h2">{{ section.settings.heading }}</h2>
+    {%- if section.settings.subheading != blank -%}<p class="kf-sub">{{ section.settings.subheading }}</p>{%- endif -%}
+    <div class="kf-cards kf-cards--4">
+      {%- for block in section.blocks -%}
+        <div class="kf-card" style="background: {{ block.settings.bg }};" {{ block.shopify_attributes }}>
+          <h3 class="kf-card__title">{{ block.settings.title }}</h3>
+          <p class="kf-card__text">{{ block.settings.text }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+{% schema %}
+{
+  "name": "Kefey: benefits",
+  "settings": [
+    { "type": "inline_richtext", "id": "heading", "label": "Heading", "default": "How it supports your day" },
+    { "type": "text", "id": "subheading", "label": "Subheading", "default": "Two gummies, twice a day. Plant extracts doing the work, no caffeine needed." },
+    { "type": "color", "id": "bg", "label": "Background", "default": "#5FB3B3" }
+  ],
+  "blocks": [
+    {
+      "type": "card",
+      "name": "Benefit card",
+      "limit": 8,
+      "settings": [
+        { "type": "text", "id": "title", "label": "Title", "default": "Calm energy" },
+        { "type": "textarea", "id": "text", "label": "Text", "default": "Maca and Korean red ginseng support steady energy through the day, without the 3pm crash." },
+        { "type": "color", "id": "bg", "label": "Card colour", "default": "#F9D423" }
+      ]
+    }
+  ],
+  "presets": [ { "name": "Kefey: benefits", "blocks": [ { "type": "card" }, { "type": "card" }, { "type": "card" }, { "type": "card" } ] } ]
+}
+{% endschema %}
