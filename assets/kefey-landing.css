@@ -186,9 +186,13 @@
 .kf-ingr__text strong { color: #fff23a; }
 /* Mode A: the image already has the text in it (current banner.jpg) */
 .kf-ingr--baked .kf-ingr__content { display: block; }
-.kf-ingr--baked .kf-ingr__mobile-img { height: 280px; width: 100%; object-fit: cover; object-position: 85% center; }
+/* Mobile: show only the right side of the banner (product), never the baked-in text.
+   Banner is 1440x612; text ends ~x=740, product starts ~x=790. Height 95vw keeps the
+   visible window at x=~795..1440 on any phone width. */
+.kf-ingr--baked .kf-ingr__mobile-crop { display: block; width: 100%; height: 95vw; background-repeat: no-repeat; background-size: auto 100%; background-position: right center; }
+.kf-ingr--baked .kf-ingr__mobile-img { display: block; width: 100%; max-width: 100%; height: auto; }
 @media (min-width: 750px) {
-  .kf-ingr--baked .kf-ingr__content, .kf-ingr--baked .kf-ingr__mobile-img { display: none; }
+  .kf-ingr--baked .kf-ingr__content, .kf-ingr--baked .kf-ingr__mobile-img, .kf-ingr--baked .kf-ingr__mobile-crop { display: none; }
 }
 @media (max-width: 749px) { .kf-ingr--baked .kf-ingr__img--desktop { display: none; } }
 /* Mode B: a clean photo with live text on top */
