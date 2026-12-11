@@ -113,7 +113,7 @@
         "b_1": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/video09.MOV",
+            "video": "shopify://files/videos/video06.mov",
             "note": "Sarah video: more support, fewer steps",
             "quote": "“One gummy instead of a shelf full.”"
           }
@@ -121,7 +121,7 @@
         "b_2": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/video01.mov",
+            "video": "shopify://files/videos/video03.mp4",
             "note": "James video: steady energy",
             "quote": "“I swapped my afternoon coffee for these.”"
           }
@@ -129,7 +129,7 @@
         "b_3": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/KEFEY_REEL13_D1_6579c1b6-643c-4d1a-bff9-95e55dbfb5fa.mp4",
+            "video": "shopify://files/videos/video07.MOV",
             "note": "Aisha video: made to be enjoyed",
             "quote": "“A routine I actually look forward to.”"
           }
@@ -137,7 +137,7 @@
         "b_4": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/video04.MP4",
+            "video": "shopify://files/videos/video08.MOV",
             "note": "Unboxing or taste test",
             "quote": "“The taste alone made this different.”"
           }
