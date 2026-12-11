@@ -1,15 +1,29 @@
 {%- render 'kefey-assets' -%}
-<div class="kf kf-strip" style="background: {{ section.settings.bg }}; color: {{ section.settings.color }};">
-  {%- assign items = section.settings.items | split: ',' -%}
-  <ul class="kf-strip__list">
-    {%- for item in items -%}{%- assign t = item | strip -%}{%- if t != blank -%}<li>{{ t }}</li>{%- endif -%}{%- endfor -%}
-  </ul>
+{%- assign items = section.settings.items | split: ',' -%}
+{%- capture badge_items -%}
+  {%- for item in items -%}{%- assign t = item | strip -%}{%- if t != blank -%}<li>{{ t }}</li>{%- endif -%}{%- endfor -%}
+{%- endcapture -%}
+<div class="kf kf-strip{% if section.settings.scroll %} kf-strip--marquee{% endif %}" style="background: {{ section.settings.bg }}; color: {{ section.settings.color }};{% if section.settings.scroll %} --kf-strip-speed: {{ section.settings.speed }}s;{% endif %}">
+  {%- if section.settings.scroll -%}
+    <div class="kf-strip__track">
+      {%- comment -%} Two identical halves; each half repeats the list so it is wider than the screen. Moving the track by -50% loops seamlessly. {%- endcomment -%}
+      {%- for half in (1..2) -%}
+        <ul class="kf-strip__list"{% if half == 2 %} aria-hidden="true"{% endif %}>
+          {{ badge_items }}{{ badge_items }}{{ badge_items }}
+        </ul>
+      {%- endfor -%}
+    </div>
+  {%- else -%}
+    <ul class="kf-strip__list">{{ badge_items }}</ul>
+  {%- endif -%}
 </div>
 {% schema %}
 {
   "name": "Kefey: badge strip",
   "settings": [
     { "type": "textarea", "id": "items", "label": "Badges", "info": "Separate with commas.", "default": "Sugar-free, Vegan, Halal, Gelatin-free, Gluten-free, Non-GMO, GMP certified, Made in the USA" },
+    { "type": "checkbox", "id": "scroll", "label": "Scroll right to left", "default": true },
+    { "type": "range", "id": "speed", "label": "Loop duration", "info": "Seconds for one loop. Higher is slower.", "min": 10, "max": 80, "step": 5, "unit": "s", "default": 40 },
     { "type": "color", "id": "bg", "label": "Background", "default": "#DD6147" },
     { "type": "color", "id": "color", "label": "Text", "default": "#FFFFFF" }
   ],
