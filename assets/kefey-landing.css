@@ -141,6 +141,15 @@
 .kf-strip__list li { font-weight: 600; font-size: 15px; padding: 4px 22px; border-left: 1.5px solid rgba(255,255,255,.8); }
 .kf-strip__list li:first-child { border-left: 0; }
 @media (max-width: 749px) { .kf-strip__list li { font-size: 13px; padding: 4px 12px; } }
+/* Marquee (right to left) */
+.kf-strip--marquee { overflow: hidden; }
+.kf-strip--marquee .kf-strip__track { display: flex; width: max-content; animation: kf-strip-scroll var(--kf-strip-speed, 40s) linear infinite; }
+.kf-strip--marquee .kf-strip__list { flex-wrap: nowrap; justify-content: flex-start; max-width: none; margin: 0; padding: 12px 0; flex-shrink: 0; }
+.kf-strip--marquee .kf-strip__list li { white-space: nowrap; border-left: 1.5px solid rgba(255,255,255,.8); }
+.kf-strip--marquee .kf-strip__list li:first-child { border-left: 1.5px solid rgba(255,255,255,.8); }
+.kf-strip--marquee:hover .kf-strip__track { animation-play-state: paused; }
+@keyframes kf-strip-scroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .kf-strip--marquee .kf-strip__track { animation: none; } }
 
 /* ---------- UGC videos ---------- */
 .kf-ugc__grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 36px; }
