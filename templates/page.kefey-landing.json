@@ -84,7 +84,7 @@
         "product": "kefey-mood-gummies-pack",
         "tag": "Plant-based mood supplement",
         "heading": "Your daily calm, from <em>[per_day]</em> a day",
-        "intro": "<p><strong>Kefey Mood Gummies</strong> are one star-shaped supplement with ashwagandha, maca, Korean red ginseng and more, to support calm energy, focus and a balanced mood.</p>",
+        "intro": "<p><strong>Kefey Mood Gummies</strong> are star-shaped supplement with ashwagandha, maca, Korean red ginseng and more, to support calm energy, focus and a balanced mood.</p>",
         "step_1": "1. Choose your pack",
         "step_2": "2. How do you want it?",
         "default_plan": "subscribe",
@@ -101,6 +101,8 @@
       "type": "kefey-badge-strip",
       "settings": {
         "items": "Sugar-free, Vegan, Halal, Gelatin-free, Gluten-free, Non-GMO, GMP certified, Made in the USA",
+        "scroll": true,
+        "speed": 40,
         "bg": "#dd6147",
         "color": "#ffffff"
       }
