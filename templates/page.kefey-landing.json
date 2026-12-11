@@ -81,7 +81,7 @@
         "b_8"
       ],
       "settings": {
-        "product": "mood-gummies",
+        "product": "kefey-mood-gummies-pack",
         "tag": "Plant-based mood supplement",
         "heading": "Your daily calm, from <em>[per_day]</em> a day",
         "intro": "<p><strong>Kefey Mood Gummies</strong> are one star-shaped supplement with ashwagandha, maca, Korean red ginseng and more, to support calm energy, focus and a balanced mood.</p>",
@@ -253,7 +253,7 @@
       "settings": {
         "heading": "Why subscribe and save?",
         "bg": "#f6e1d8",
-        "product": "mood-gummies",
+        "product": "kefey-mood-gummies-pack",
         "price_variant": "2 Pack",
         "price_days": 30
       }
@@ -415,7 +415,7 @@
         "text": "<p>Subscribe and save <strong>10%</strong>, free US delivery, cancel anytime. Plus <strong>25%</strong> off your order with code <strong>MERRY25.</strong></p>",
         "button_label": "Choose your pack",
         "button_link": "",
-        "product": "mood-gummies",
+        "product": "kefey-mood-gummies-pack",
         "price_variant": "2 Pack",
         "price_days": 30,
         "disclaimer": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure or prevent any disease."
