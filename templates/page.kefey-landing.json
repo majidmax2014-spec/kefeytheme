@@ -7,10 +7,23 @@
  * made to this file may be overwritten.
  * ------------------------------------------------------------
  */
+/*
+ * Kefey standalone landing page (separate from the home page).
+ * Online Store > Pages > Add page, then pick the template page.kefey-landing.
+ * Then in the theme editor pick the Kefey product in: buy box, why subscribe, final CTA.
+ */
 {
   "sections": {
     "buy_box": {
       "type": "kefey-buy-box",
+      "settings": {
+        "tag": "Plant-based mood supplement",
+        "heading": "Your daily calm, from <em>[per_day]</em> a day",
+        "default_plan": "subscribe",
+        "atc_label": "Add to cart",
+        "per_day_suffix": "a day",
+        "promo": "<p>Use code <strong>MERRY25</strong> at checkout for 25% off your order</p>"
+      },
       "blocks": {
         "b_1": {
           "type": "bullet",
@@ -79,39 +92,19 @@
         "b_6",
         "b_7",
         "b_8"
-      ],
-      "settings": {
-        "product": "mood-gummies",
-        "tag": "Plant-based mood supplement",
-        "heading": "Your daily calm, from <em>[per_day]</em> a day",
-        "intro": "<p><strong>Kefey Mood Gummies</strong> are one star-shaped supplement with ashwagandha, maca, Korean red ginseng and more, to support calm energy, focus and a balanced mood.</p>",
-        "step_1": "1. Choose your pack",
-        "step_2": "2. How do you want it?",
-        "default_plan": "subscribe",
-        "sub_title": "Subscribe and save 10%",
-        "sub_text": "Delivered every month, free. Cancel anytime.",
-        "once_title": "One-time purchase",
-        "once_text": "Free US shipping",
-        "per_day_suffix": "a day",
-        "atc_label": "Add to cart",
-        "promo": "<p>Use code <strong>MERRY25</strong> at checkout for 25% off your order</p>"
-      }
+      ]
     },
     "badges": {
       "type": "kefey-badge-strip",
-      "settings": {
-        "items": "Sugar-free, Vegan, Halal, Gelatin-free, Gluten-free, Non-GMO, GMP certified, Made in the USA",
-        "bg": "#dd6147",
-        "color": "#ffffff"
-      }
+      "settings": {}
     },
     "ugc": {
       "type": "kefey-ugc-videos",
+      "settings": {},
       "blocks": {
         "b_1": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/video09.MOV",
             "note": "Sarah video: more support, fewer steps",
             "quote": "“One gummy instead of a shelf full.”"
           }
@@ -119,7 +112,6 @@
         "b_2": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/video04.MP4",
             "note": "James video: steady energy",
             "quote": "“I swapped my afternoon coffee for these.”"
           }
@@ -127,7 +119,6 @@
         "b_3": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/KEFEY_REEL6_D1_b028f521-d447-40fe-a0fe-e15794cab144.mp4",
             "note": "Aisha video: made to be enjoyed",
             "quote": "“A routine I actually look forward to.”"
           }
@@ -135,7 +126,6 @@
         "b_4": {
           "type": "video",
           "settings": {
-            "video": "shopify://files/videos/KEFEY_REEL11_D1_7432c596-abec-4c6c-a3c8-6c11b8ccb548.mp4",
             "note": "Unboxing or taste test",
             "quote": "“The taste alone made this different.”"
           }
@@ -146,21 +136,18 @@
         "b_2",
         "b_3",
         "b_4"
-      ],
-      "settings": {
-        "heading": "Joyful routines, shared <em>by real people</em>",
-        "subheading": "<p>See how <strong>Kefey</strong> fits into a busy day, from the first coffee to winding down at night.</p>"
-      }
+      ]
     },
     "benefits": {
       "type": "kefey-benefits",
+      "settings": {},
       "blocks": {
         "b_1": {
           "type": "card",
           "settings": {
             "title": "Calm energy",
             "text": "Maca and Korean red ginseng support steady energy through the day, without the 3pm crash.",
-            "bg": "#f9d423"
+            "bg": "#F9D423"
           }
         },
         "b_2": {
@@ -168,7 +155,7 @@
           "settings": {
             "title": "Clear focus",
             "text": "Gotu kola supports clarity and daily focus, so you stay sharp through back-to-backs.",
-            "bg": "#ffa8c5"
+            "bg": "#FFA8C5"
           }
         },
         "b_3": {
@@ -176,7 +163,7 @@
           "settings": {
             "title": "Balanced mood",
             "text": "Ashwagandha supports a calm, balanced mood, however full your calendar gets.",
-            "bg": "#f9a01b"
+            "bg": "#F9A01B"
           }
         },
         "b_4": {
@@ -184,7 +171,7 @@
           "settings": {
             "title": "Calmer evenings",
             "text": "Verbena supports winding down and better sleep quality, with nothing stimulating.",
-            "bg": "#d4ec1a"
+            "bg": "#D4EC1A"
           }
         }
       },
@@ -193,34 +180,29 @@
         "b_2",
         "b_3",
         "b_4"
-      ],
-      "settings": {
-        "heading": "How it supports your day",
-        "subheading": "Two gummies, twice a day. Plant extracts doing the work, no caffeine needed.",
-        "bg": "#5fb3b3"
-      }
+      ]
     },
     "ingredients": {
       "type": "kefey-ingredients",
       "settings": {
-        "image_has_text": true,
-        "alt": "Kefey Mood Gummies with ashwagandha, gotu kola, maca root, verbena, milk thistle, Korean red ginseng, zinc and moringa leaf",
-        "heading": "There's a reason we show you <strong>every ingredient.</strong>",
-        "pills": "Ashwagandha, Gotu kola, Maca root, Verbena, Milk thistle, Korean red ginseng, Zinc, Moringa leaf",
-        "text": "<p><strong>7 botanical extracts</strong> plus zinc, in one star-shaped gummy. No sugar, gelatin, gluten, dairy, soy, synthetic colours or palm oil.</p>"
+        "image_has_text": true
       }
     },
     "why": {
       "type": "kefey-why-subscribe",
+      "settings": {
+        "price_variant": "2 Pack",
+        "price_days": 30
+      },
       "blocks": {
         "b_1": {
           "type": "card",
           "settings": {
             "title": "10% off",
             "text": "Every order, every month. [sub_price] for a month's supply instead of [price].",
-            "bg": "#c13a4c",
-            "title_color": "#ffd7c8",
-            "text_color": "#ffffff"
+            "bg": "#C13A4C",
+            "title_color": "#FFD7C8",
+            "text_color": "#FFFFFF"
           }
         },
         "b_2": {
@@ -228,9 +210,9 @@
           "settings": {
             "title": "Never run out",
             "text": "Your gummies just turn up when you need them, with free delivery.",
-            "bg": "#f9f9e8",
-            "title_color": "#f47b20",
-            "text_color": "#1e1e1e"
+            "bg": "#F9F9E8",
+            "title_color": "#F47B20",
+            "text_color": "#1E1E1E"
           }
         },
         "b_3": {
@@ -238,9 +220,9 @@
           "settings": {
             "title": "No lock-in",
             "text": "Cancel anytime, so you're never locked in.",
-            "bg": "#f28c4a",
-            "title_color": "#ffe600",
-            "text_color": "#1e1e1e"
+            "bg": "#F28C4A",
+            "title_color": "#FFE600",
+            "text_color": "#1E1E1E"
           }
         }
       },
@@ -248,72 +230,66 @@
         "b_1",
         "b_2",
         "b_3"
-      ],
-      "settings": {
-        "heading": "Why subscribe and save?",
-        "bg": "#f6e1d8",
-        "product": "mood-gummies",
-        "price_variant": "2 Pack",
-        "price_days": 30
-      }
+      ]
     },
     "reviews": {
-      "type": "kefey-reviews",
+      "type": "kefey-lp-reviews",
+      "settings": {},
       "blocks": {
         "b_1": {
           "type": "review",
           "settings": {
-            "text": "<p>I’m officially hooked! These are SUPER convenient and delicious. Game changer to my daily health routine.</p>",
-            "stars": 5
+            "quote": "I love that it supports focus without making me anxious.",
+            "name": "Rashi"
           }
         },
         "b_2": {
           "type": "review",
           "settings": {
-            "text": "<p>I’m officially hooked! These are SUPER convenient and delicious. Game changer to my daily health routine.</p>",
-            "stars": 5
+            "quote": "This is the first supplement I've reordered without hesitation.",
+            "name": "James"
           }
         },
         "b_3": {
           "type": "review",
           "settings": {
-            "text": "<p>I’m officially hooked! These are SUPER convenient and delicious. Game changer to my daily health routine.</p>",
-            "stars": 5
+            "quote": "My energy feels more balanced throughout the day.",
+            "name": "Omar"
           }
         },
         "b_4": {
           "type": "review",
           "settings": {
-            "text": "<p>I’m officially hooked! These are SUPER convenient and delicious. Game changer to my daily health routine.</p>",
-            "stars": 5
+            "quote": "I didn't expect to feel calmer in the evenings, but I do.",
+            "name": "Norin"
           }
         },
         "b_5": {
           "type": "review",
           "settings": {
-            "text": "<p>I’m officially hooked! These are SUPER convenient and delicious. Game changer to my daily health routine.</p>",
-            "stars": 5
+            "quote": "My mood feels more balanced, especially on busy days.",
+            "name": "Suzi"
           }
         },
         "b_6": {
           "type": "review",
           "settings": {
-            "text": "<p>I’m officially hooked! These are SUPER convenient and delicious. Game changer to my daily health routine.</p>",
-            "stars": 5
+            "quote": "The taste is clean and pleasant, not artificial.",
+            "name": "Emily"
           }
         },
         "b_7": {
           "type": "review",
           "settings": {
-            "text": "<p>I’m officially hooked! These are SUPER convenient and delicious. Game changer to my daily health routine.</p>",
-            "stars": 5
+            "quote": "The taste alone made this different.",
+            "name": "Sarah"
           }
         },
         "b_8": {
           "type": "review",
           "settings": {
-            "text": "<p>I’m officially hooked! These are SUPER convenient and delicious. Game changer to my daily health routine.</p>",
-            "stars": 5
+            "quote": "I finished the gummies weeks ago and still use the tube on my desk.",
+            "name": "Helen"
           }
         }
       },
@@ -326,32 +302,17 @@
         "b_6",
         "b_7",
         "b_8"
-      ],
-      "settings": {
-        "title": "Over 1,000,000+ Reviews from Happy Customers.",
-        "subtitle": "",
-        "heading_size": "h0",
-        "color_scheme": "",
-        "padding_top": 36,
-        "padding_bottom": 36
-      }
+      ]
     },
     "guarantee": {
-      "type": "kefey-guarantee",
-      "settings": {
-        "title": "TRY IT, RISK-FREE!",
-        "text": "<p>If you’re not satisfied with our product, simply contact us and we’ll give you a full, 100% hassle-free refund.</p>",
-        "badge_svg": "",
-        "button_label": "SHOP NOW",
-        "button_link": "",
-        "color_scheme": "",
-        "padding_top": 40,
-        "padding_bottom": 40,
-        "heading_size": "h1"
-      }
+      "type": "kefey-lp-guarantee",
+      "settings": {}
     },
     "faq": {
       "type": "kefey-faq",
+      "settings": {
+        "schema": true
+      },
       "blocks": {
         "b_1": {
           "type": "question",
@@ -411,23 +372,15 @@
         "b_5",
         "b_6",
         "b_7"
-      ],
-      "settings": {
-        "heading": "Questions",
-        "schema": true
-      }
+      ]
     },
     "final_cta": {
       "type": "kefey-final-cta",
       "settings": {
-        "heading": "★ Live full, from <strong>[per_day]</strong> a day ★",
-        "text": "<p>Subscribe and save <strong>10%</strong>, free US delivery, cancel anytime. Plus <strong>25%</strong> off your order with code <strong>MERRY25.</strong></p>",
         "button_label": "Choose your pack",
-        "button_link": "",
-        "product": "mood-gummies",
+        "heading": "★ Live full, from <strong>[per_day]</strong> a day ★",
         "price_variant": "2 Pack",
-        "price_days": 30,
-        "disclaimer": "*These statements have not been evaluated by the Food and Drug Administration. This product is not intended to diagnose, treat, cure or prevent any disease."
+        "price_days": 30
       }
     }
   },
