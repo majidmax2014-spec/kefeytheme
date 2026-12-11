@@ -1,0 +1,370 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "buy_box": {
+      "type": "kefey-buy-box",
+      "blocks": {
+        "b_1": {
+          "type": "bullet",
+          "settings": {
+            "text": "Steady energy without caffeine, jitters or crashes"
+          }
+        },
+        "b_2": {
+          "type": "bullet",
+          "settings": {
+            "text": "Replaces up to 8 supplements with one daily ritual"
+          }
+        },
+        "b_3": {
+          "type": "bullet",
+          "settings": {
+            "text": "Sugar-free, vegan, halal and made in the USA"
+          }
+        },
+        "b_4": {
+          "type": "pack",
+          "settings": {
+            "variant_title": "1 Pack",
+            "subtitle": "15-day supply · 60 gummies",
+            "days": 15,
+            "badge": ""
+          }
+        },
+        "b_5": {
+          "type": "pack",
+          "settings": {
+            "variant_title": "2 Pack",
+            "subtitle": "30-day supply · 120 gummies",
+            "days": 30,
+            "badge": "Most popular"
+          }
+        },
+        "b_6": {
+          "type": "trust",
+          "settings": {
+            "icon": "truck",
+            "label": "Free US shipping"
+          }
+        },
+        "b_7": {
+          "type": "trust",
+          "settings": {
+            "icon": "shield",
+            "label": "Money-back guarantee"
+          }
+        },
+        "b_8": {
+          "type": "trust",
+          "settings": {
+            "icon": "refresh",
+            "label": "Cancel anytime"
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3",
+        "b_4",
+        "b_5",
+        "b_6",
+        "b_7",
+        "b_8"
+      ],
+      "settings": {
+        "tag": "Plant-based mood supplement",
+        "heading": "Your daily calm, from <em>[per_day]</em> a day",
+        "default_plan": "subscribe",
+        "per_day_suffix": "a day",
+        "atc_label": "Add to cart",
+        "promo": "<p>Use code <strong>MERRY25</strong> at checkout for 25% off your order</p>"
+      }
+    },
+    "badges": {
+      "type": "kefey-badge-strip",
+      "settings": {}
+    },
+    "ugc": {
+      "type": "kefey-ugc-videos",
+      "blocks": {
+        "b_1": {
+          "type": "video",
+          "settings": {
+            "note": "Sarah video: more support, fewer steps",
+            "quote": "“One gummy instead of a shelf full.”"
+          }
+        },
+        "b_2": {
+          "type": "video",
+          "settings": {
+            "note": "James video: steady energy",
+            "quote": "“I swapped my afternoon coffee for these.”"
+          }
+        },
+        "b_3": {
+          "type": "video",
+          "settings": {
+            "note": "Aisha video: made to be enjoyed",
+            "quote": "“A routine I actually look forward to.”"
+          }
+        },
+        "b_4": {
+          "type": "video",
+          "settings": {
+            "note": "Unboxing or taste test",
+            "quote": "“The taste alone made this different.”"
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3",
+        "b_4"
+      ],
+      "settings": {}
+    },
+    "benefits": {
+      "type": "kefey-benefits",
+      "blocks": {
+        "b_1": {
+          "type": "card",
+          "settings": {
+            "title": "Calm energy",
+            "text": "Maca and Korean red ginseng support steady energy through the day, without the 3pm crash.",
+            "bg": "#F9D423"
+          }
+        },
+        "b_2": {
+          "type": "card",
+          "settings": {
+            "title": "Clear focus",
+            "text": "Gotu kola supports clarity and daily focus, so you stay sharp through back-to-backs.",
+            "bg": "#FFA8C5"
+          }
+        },
+        "b_3": {
+          "type": "card",
+          "settings": {
+            "title": "Balanced mood",
+            "text": "Ashwagandha supports a calm, balanced mood, however full your calendar gets.",
+            "bg": "#F9A01B"
+          }
+        },
+        "b_4": {
+          "type": "card",
+          "settings": {
+            "title": "Calmer evenings",
+            "text": "Verbena supports winding down and better sleep quality, with nothing stimulating.",
+            "bg": "#D4EC1A"
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3",
+        "b_4"
+      ],
+      "settings": {}
+    },
+    "ingredients": {
+      "type": "kefey-ingredients",
+      "settings": {
+        "image_has_text": true
+      }
+    },
+    "why": {
+      "type": "kefey-why-subscribe",
+      "blocks": {
+        "b_1": {
+          "type": "card",
+          "settings": {
+            "title": "10% off",
+            "text": "Every order, every month. [sub_price] for a month's supply instead of [price].",
+            "bg": "#C13A4C",
+            "title_color": "#FFD7C8",
+            "text_color": "#FFFFFF"
+          }
+        },
+        "b_2": {
+          "type": "card",
+          "settings": {
+            "title": "Never run out",
+            "text": "Your gummies just turn up when you need them, with free delivery.",
+            "bg": "#F9F9E8",
+            "title_color": "#F47B20",
+            "text_color": "#1E1E1E"
+          }
+        },
+        "b_3": {
+          "type": "card",
+          "settings": {
+            "title": "No lock-in",
+            "text": "Cancel anytime, so you're never locked in.",
+            "bg": "#F28C4A",
+            "title_color": "#FFE600",
+            "text_color": "#1E1E1E"
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3"
+      ],
+      "settings": {
+        "price_variant": "2 Pack",
+        "price_days": 30
+      }
+    },
+    "reviews": {
+      "type": "kefey-reviews",
+      "blocks": {
+        "b_1": {
+          "type": "review",
+          "settings": {}
+        },
+        "b_2": {
+          "type": "review",
+          "settings": {}
+        },
+        "b_3": {
+          "type": "review",
+          "settings": {}
+        },
+        "b_4": {
+          "type": "review",
+          "settings": {}
+        },
+        "b_5": {
+          "type": "review",
+          "settings": {}
+        },
+        "b_6": {
+          "type": "review",
+          "settings": {}
+        },
+        "b_7": {
+          "type": "review",
+          "settings": {}
+        },
+        "b_8": {
+          "type": "review",
+          "settings": {}
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3",
+        "b_4",
+        "b_5",
+        "b_6",
+        "b_7",
+        "b_8"
+      ],
+      "settings": {}
+    },
+    "guarantee": {
+      "type": "kefey-guarantee",
+      "settings": {}
+    },
+    "faq": {
+      "type": "kefey-faq",
+      "blocks": {
+        "b_1": {
+          "type": "question",
+          "settings": {
+            "question": "How do I take them?",
+            "answer": "<p>Take two gummies twice a day, so four a day in total. Chew them with or without food. A 60-gummy pack lasts 15 days and a 120-gummy pack lasts 30 days.</p>"
+          }
+        },
+        "b_2": {
+          "type": "question",
+          "settings": {
+            "question": "Is it safe for daily use?",
+            "answer": "<p>Kefey is made for everyday use, with plant extracts and no caffeine. If you are pregnant, nursing, taking medication or have a medical condition, check with your doctor before starting any supplement.</p>"
+          }
+        },
+        "b_3": {
+          "type": "question",
+          "settings": {
+            "question": "Is there sugar or caffeine?",
+            "answer": "<p>No. Kefey Mood Gummies are sugar-free and caffeine-free. They also contain no gelatin, gluten, dairy, soy, synthetic colours or palm oil.</p>"
+          }
+        },
+        "b_4": {
+          "type": "question",
+          "settings": {
+            "question": "How long until I feel the difference?",
+            "answer": "<p>Everyone is different. Many plant extracts work best with steady daily use, so we suggest taking Kefey every day for at least a few weeks.</p>"
+          }
+        },
+        "b_5": {
+          "type": "question",
+          "settings": {
+            "question": "Can I cancel my subscription?",
+            "answer": "<p>Yes, anytime, with no lock-in. You can skip, pause or cancel from your account before your next order.</p>"
+          }
+        },
+        "b_6": {
+          "type": "question",
+          "settings": {
+            "question": "Where is it made?",
+            "answer": "<p>Kefey is made in the USA in a GMP-certified facility.</p>"
+          }
+        },
+        "b_7": {
+          "type": "question",
+          "settings": {
+            "question": "What if it's not for me?",
+            "answer": "<p>We'll make it right with a 100% hassle-free money-back guarantee. Just get in touch with us.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "b_1",
+        "b_2",
+        "b_3",
+        "b_4",
+        "b_5",
+        "b_6",
+        "b_7"
+      ],
+      "settings": {
+        "schema": true
+      }
+    },
+    "final_cta": {
+      "type": "kefey-final-cta",
+      "settings": {
+        "heading": "★ Live full, from <strong>[per_day]</strong> a day ★",
+        "button_label": "Choose your pack",
+        "price_variant": "2 Pack",
+        "price_days": 30
+      }
+    }
+  },
+  "order": [
+    "buy_box",
+    "badges",
+    "ugc",
+    "benefits",
+    "ingredients",
+    "why",
+    "reviews",
+    "guarantee",
+    "faq",
+    "final_cta"
+  ]
+}
