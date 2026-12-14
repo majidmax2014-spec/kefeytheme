@@ -104,6 +104,9 @@
           Without it, a line with no selling plan is treated as a "Buy Again" line and
           converted to a subscription on the cart page.
         {%- endcomment -%}
+        {%- if section.settings.after_add == 'checkout' -%}
+          <input type="hidden" name="return_to" value="/checkout">
+        {%- endif -%}
         <input type="hidden" name="properties[_kefey_purchase_type]" value="{% if start_plan == 'subscribe' %}sub{% else %}one{% endif %}" data-kf-type-input>
 
         {%- if kp.has_only_default_variant == false -%}
@@ -357,6 +360,7 @@
     { "type": "text", "id": "once_text", "label": "One-time note", "default": "Free US shipping" },
     { "type": "text", "id": "per_day_suffix", "label": "Per-day suffix", "default": "a day" },
     { "type": "text", "id": "atc_label", "label": "Add to cart label", "default": "Add to cart" },
+    { "type": "select", "id": "after_add", "label": "After add to cart, go to", "options": [ { "value": "cart", "label": "Cart page" }, { "value": "checkout", "label": "Checkout" } ], "default": "cart" },
     { "type": "richtext", "id": "promo", "label": "Note under button", "default": "<p>Use code <strong>MERRY25</strong> at checkout for 25% off your order</p>" }
   ],
   "blocks": [
