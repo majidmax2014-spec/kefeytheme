@@ -31,8 +31,8 @@
     assign days = 0
     for block in section.blocks
       if block.type == 'pack'
-        assign a = block.settings.variant_title | strip | downcase
-        assign b = variant.title | strip | downcase
+        assign a = block.settings.variant_title | downcase | replace: 'packs', 'pack' | remove: ' '
+        assign b = variant.title | downcase | replace: 'packs', 'pack' | remove: ' '
         if a == b
           assign days = block.settings.days
         endif
@@ -109,8 +109,8 @@
                 assign pack = nil
                 for block in section.blocks
                   if block.type == 'pack'
-                    assign a = block.settings.variant_title | strip | downcase
-                    assign b = variant.title | strip | downcase
+                    assign a = block.settings.variant_title | downcase | replace: 'packs', 'pack' | remove: ' '
+                    assign b = variant.title | downcase | replace: 'packs', 'pack' | remove: ' '
                     if a == b
                       assign pack = block
                     endif
@@ -199,8 +199,8 @@
             assign days = 0
             for block in section.blocks
               if block.type == 'pack'
-                assign a = block.settings.variant_title | strip | downcase
-                assign b = variant.title | strip | downcase
+                assign a = block.settings.variant_title | downcase | replace: 'packs', 'pack' | remove: ' '
+                assign b = variant.title | downcase | replace: 'packs', 'pack' | remove: ' '
                 if a == b
                   assign days = block.settings.days
                 endif
@@ -262,6 +262,23 @@
         return checked ? checked.value : 'once';
       }
 
+      // Subscription apps can inject their own selling_plan field into every product
+      // form (inside it, or outside with form="<id>"). Only our own field may decide
+      // the plan, so every other one is disabled and never gets submitted.
+      var form = root.querySelector('form.kf-form');
+      function silenceOtherPlanFields() {
+        if (!form) return;
+        var fields = Array.prototype.slice.call(form.querySelectorAll('[name="selling_plan"]'));
+        if (form.id) {
+          fields = fields.concat(Array.prototype.slice.call(document.querySelectorAll('[name="selling_plan"][form="' + form.id + '"]')));
+        }
+        fields.forEach(function (f) { if (f !== planInput) f.disabled = true; });
+      }
+      if (form) {
+        // Capture phase, so this runs before theme or app submit handlers read the form.
+        form.addEventListener('submit', function () { update(); }, true);
+      }
+
       function update() {
         var v = current();
         var subscribe = planChoice() === 'subscribe' && v.plan;
@@ -279,6 +296,7 @@
           planInput.disabled = !subscribe;
           planInput.value = subscribe ? v.plan.id : '';
         }
+        silenceOtherPlanFields();
         if (subPrice) subPrice.textContent = v.plan ? formatMoney(v.plan.price) : '';
         if (oncePrice) oncePrice.textContent = formatMoney(v.price);
         now.textContent = formatMoney(price);
@@ -320,7 +338,7 @@
     { "type": "product", "id": "product", "label": "Product", "info": "Leave empty on a product page to use that page's product. Pick one when this section is on a normal page or the home page." },
     { "type": "text", "id": "tag", "label": "Tag above heading", "default": "Plant-based mood supplement" },
     { "type": "inline_richtext", "id": "heading", "label": "Heading", "info": "[per_day] is replaced with the lowest price per day. Italic text gets the orange underline.", "default": "Your daily calm, from <em>[per_day]</em> a day" },
-    { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p><strong>Kefey Mood Gummies</strong> are one star-shaped supplement with ashwagandha, maca, Korean red ginseng and more, to support calm energy, focus and a balanced mood.</p>" },
+    { "type": "richtext", "id": "intro", "label": "Intro", "default": "<p><strong>Kefey Mood Gummies</strong> are  star-shaped supplement with ashwagandha, maca, Korean red ginseng and more, to support calm energy, focus and a balanced mood.</p>" },
     { "type": "header", "content": "Choosing" },
     { "type": "text", "id": "step_1", "label": "Pack step label", "default": "1. Choose your pack" },
     { "type": "text", "id": "step_2", "label": "Purchase type step label", "default": "2. How do you want it?" },
