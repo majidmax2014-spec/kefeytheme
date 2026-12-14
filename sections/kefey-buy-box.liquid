@@ -99,6 +99,12 @@
         {%- if has_plans -%}
           <input type="hidden" name="selling_plan" value="" data-kf-plan-input {% if start_plan == 'once' %}disabled{% endif %}>
         {%- endif -%}
+        {%- comment -%}
+          Tells the theme's cart script (kefey-cart-offers.js) what the shopper chose.
+          Without it, a line with no selling plan is treated as a "Buy Again" line and
+          converted to a subscription on the cart page.
+        {%- endcomment -%}
+        <input type="hidden" name="properties[_kefey_purchase_type]" value="{% if start_plan == 'subscribe' %}sub{% else %}one{% endif %}" data-kf-type-input>
 
         {%- if kp.has_only_default_variant == false -%}
           <p class="kf-step">{{ section.settings.step_1 }}</p>
@@ -244,6 +250,7 @@
 
       var variantInput = root.querySelector('[data-kf-variant-input]');
       var planInput = root.querySelector('[data-kf-plan-input]');
+      var typeInput = root.querySelector('[data-kf-type-input]');
       var subPrice = root.querySelector('[data-kf-sub-price]');
       var oncePrice = root.querySelector('[data-kf-once-price]');
       var now = root.querySelector('[data-kf-now]');
@@ -296,6 +303,7 @@
           planInput.disabled = !subscribe;
           planInput.value = subscribe ? v.plan.id : '';
         }
+        if (typeInput) typeInput.value = subscribe ? 'sub' : 'one';
         silenceOtherPlanFields();
         if (subPrice) subPrice.textContent = v.plan ? formatMoney(v.plan.price) : '';
         if (oncePrice) oncePrice.textContent = formatMoney(v.price);
