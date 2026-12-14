@@ -93,7 +93,8 @@
         "once_title": "One-time purchase",
         "once_text": "Free US shipping",
         "per_day_suffix": "a day",
-        "atc_label": "Add to cart",
+        "atc_label": "Checkout Now",
+        "after_add": "checkout",
         "promo": "<p>Use code <strong>MERRY25</strong> at checkout for 25% off your order</p>"
       }
     },
