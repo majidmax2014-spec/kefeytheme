@@ -153,7 +153,7 @@
               <input type="radio" name="kf-plan-{{ section.id }}" value="subscribe" data-kf-plan {% if start_plan == 'subscribe' %}checked{% endif %}>
               <span class="kf-choice__box">
                 <span class="kf-plan__dot" aria-hidden="true"></span>
-                <span><span class="kf-plan__title">{{ section.settings.sub_title }}</span><span class="kf-plan__meta">{{ section.settings.sub_text }}</span></span>
+                <span><span class="kf-plan__title" data-kf-sub-title data-template="{{ section.settings.sub_title | escape }}">{{ section.settings.sub_title | replace: '[percent]', '' }}</span><span class="kf-plan__meta">{{ section.settings.sub_text }}</span></span>
                 <span class="kf-plan__price" data-kf-sub-price></span>
               </span>
             </label>
@@ -261,6 +261,22 @@
       var day = root.querySelector('[data-kf-day]');
       var submit = root.querySelector('[data-kf-submit]');
       var subRadio = root.querySelector('[data-kf-plan][value="subscribe"]');
+      var subTitle = root.querySelector('[data-kf-sub-title]');
+
+      // Puts the real saving of the selected pack into the subscribe title.
+      // Uses [percent] if present, otherwise swaps the first number followed by %.
+      function setSubTitle(v) {
+        if (!subTitle) return;
+        var tpl = subTitle.getAttribute('data-template') || '';
+        if (!v.plan || !v.price || v.plan.price >= v.price) {
+          subTitle.textContent = tpl.replace('[percent]', '').replace(/\s*\d+(\.\d+)?\s*%/, '').trim();
+          return;
+        }
+        var pct = Math.round((1 - v.plan.price / v.price) * 100) + '%';
+        subTitle.textContent = tpl.indexOf('[percent]') > -1
+          ? tpl.replace('[percent]', pct)
+          : tpl.replace(/\d+(\.\d+)?\s*%/, pct);
+      }
 
       function current() {
         var id = Number(variantInput.value);
@@ -309,6 +325,7 @@
         if (typeInput) typeInput.value = subscribe ? 'sub' : 'one';
         silenceOtherPlanFields();
         if (subPrice) subPrice.textContent = v.plan ? formatMoney(v.plan.price) : '';
+        setSubTitle(v);
         if (oncePrice) oncePrice.textContent = formatMoney(v.price);
         now.textContent = formatMoney(price);
         was.textContent = compare ? formatMoney(compare) : '';
@@ -354,7 +371,7 @@
     { "type": "text", "id": "step_1", "label": "Pack step label", "default": "1. Choose your pack" },
     { "type": "text", "id": "step_2", "label": "Purchase type step label", "default": "2. How do you want it?" },
     { "type": "select", "id": "default_plan", "label": "Selected by default", "options": [ { "value": "subscribe", "label": "Subscribe" }, { "value": "once", "label": "One-time purchase" } ], "default": "subscribe" },
-    { "type": "text", "id": "sub_title", "label": "Subscribe title", "default": "Subscribe and save 10%" },
+    { "type": "text", "id": "sub_title", "label": "Subscribe title", "info": "[percent] is replaced with the real saving of the selected pack.", "default": "Subscribe and save [percent]" },
     { "type": "text", "id": "sub_text", "label": "Subscribe note", "default": "Delivered every month, free. Cancel anytime." },
     { "type": "text", "id": "once_title", "label": "One-time title", "default": "One-time purchase" },
     { "type": "text", "id": "once_text", "label": "One-time note", "default": "Free US shipping" },
